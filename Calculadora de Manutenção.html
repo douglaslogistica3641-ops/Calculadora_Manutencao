@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ManutençãoPRO v2 · Nexo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --nv:#0B1D33;--nm:#132D4F;--nl:#1A3F6B;--nb:#2563EB;
+  --go:#C9A227;--gl:#E8C96A;--ea:#B34D08;--el:#D4723A;--eb:#E8891A;
+  --gr:#15803D;--rd:#B91C1C;--vi:#7C3AED;--te:#0E6E82;
+  --g50:#F8FAFC;--g100:#F1F5F9;--g200:#E2E8F0;--g300:#CBD5E1;
+  --bg:#EEF2F8;--ca:#FFFFFF;--inp:#F7F9FC;
+  --tx:#0D1B2A;--t2:#445566;--mu:#8899AA;--bd:#D8E2EE;
+  --sh:0 1px 3px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+  --sm:0 4px 16px rgba(0,0,0,.09);--sl:0 10px 40px rgba(0,0,0,.13);
+  --r:10px;--rl:14px;--rx:20px;
+  --sw:268px;--sc:66px;--th:62px;
+  --d:.22s;--e:cubic-bezier(.4,0,.2,1);--sp:cubic-bezier(.34,1.56,.64,1);
+  --ff:'Inter',system-ui,sans-serif;--fd:'Playfair Display',serif;--fm:'JetBrains Mono',monospace}
+html,body{height:100%}
+body{font-family:var(--ff);background:var(--bg);color:var(--tx);overflow:hidden;font-size:15px;-webkit-font-smoothing:antialiased;line-height:1.5}
+/* SIDEBAR */
+.sb{position:fixed;left:0;top:0;bottom:0;width:var(--sw);background:var(--nv);display:flex;flex-direction:column;z-index:50;transition:width var(--d) var(--e);overflow:hidden;border-right:1px solid rgba(255,255,255,.05)}
+.sb::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 0% 0%,rgba(179,77,8,.2) 0%,transparent 55%);pointer-events:none}
+.sb.col{width:var(--sc)}
+.sbr{padding:14px 13px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.07);min-height:var(--th);flex-shrink:0;position:relative;z-index:1}
+.sbt{overflow:hidden;transition:opacity var(--d),width var(--d);white-space:nowrap}
+.sbn{font-family:var(--fd);font-size:17px;font-weight:900;color:#fff;line-height:1.2}
+.sbn em{font-style:normal;color:var(--eb)}
+.sbg{font-size:9.5px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1.5px;font-family:var(--fm)}
+.sb.col .sbt{opacity:0;width:0}
+.stg{position:absolute;right:-13px;top:24px;width:26px;height:26px;background:var(--nl);border:1.5px solid rgba(255,255,255,.12);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:9px;z-index:60;transition:all var(--d) var(--sp);box-shadow:var(--sm)}
+.stg:hover{background:var(--ea);color:#fff;transform:scale(1.15)}
+.sb.col .stg{transform:rotate(180deg)}
+.nsc{padding:7px 8px;flex:1;overflow-y:auto;overflow-x:hidden;position:relative;z-index:1;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.08) transparent}
+.ngl{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.25);padding:9px 10px 3px;white-space:nowrap;overflow:hidden;font-family:var(--fm);display:flex;align-items:center;gap:7px}
+.ngl::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06)}
+.sb.col .ngl{opacity:0;height:0;padding:0}
+.ni{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:rgba(255,255,255,.5);font-weight:500;cursor:pointer;transition:all .14s;font-size:13.5px;white-space:nowrap;position:relative;margin-bottom:2px}
+.ni:hover{color:rgba(255,255,255,.9);background:rgba(255,255,255,.08)}
+.ni.ac{color:#fff;background:rgba(179,77,8,.18);box-shadow:inset 3px 0 0 var(--eb)}
+.ni.ac .ico{color:var(--eb)}
+.ico{width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:transform .15s var(--sp)}
+.ni:hover .ico{transform:scale(1.1)}
+.nl2{overflow:hidden;font-size:13.5px;transition:opacity var(--d)}
+.sb.col .nl2{opacity:0;width:0;overflow:hidden}
+.tip{position:absolute;left:calc(var(--sc) + 8px);background:rgba(5,18,38,.97);color:#fff;padding:5px 12px;border-radius:8px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .13s;z-index:99;border:1px solid rgba(179,77,8,.28);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.sb.col .ni:hover .tip{opacity:1}
+.sbf{padding:10px 12px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1;flex-shrink:0}
+.sbfi{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:10px;padding:9px 11px;border:1px solid rgba(255,255,255,.08)}
+.sba{width:28px;height:28px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gl),var(--go));display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--nv);font-weight:900}
+.sbft{overflow:hidden;transition:opacity var(--d)}
+.sbfn{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.8);white-space:nowrap}
+.sbfs{font-size:9.5px;color:rgba(255,255,255,.32);font-family:var(--fm)}
+.sb.col .sbft{opacity:0;width:0}
+/* MAIN */
+.mw{margin-left:var(--sw);height:100vh;display:flex;flex-direction:column;transition:margin-left var(--d) var(--e)}
+.sb.col~.mw{margin-left:var(--sc)}
+.tb{background:var(--ca);border-bottom:1px solid var(--bd);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;height:var(--th);z-index:40}
+.tbl h1{font-size:17px;font-weight:800;color:var(--tx);letter-spacing:-.3px}
+.tbl p{font-size:11px;color:var(--mu);font-family:var(--fm)}
+.tbr{display:flex;gap:7px;align-items:center}
+.tbb{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--bd);background:var(--inp);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .14s}
+.tbb:hover{background:var(--g100)}
+.mbb{display:none;background:var(--nv);color:#fff;border:none;border-radius:9px;width:36px;height:36px;font-size:15px;cursor:pointer;align-items:center;justify-content:center}
+.ov{display:none;position:fixed;inset:0;background:rgba(4,13,26,.6);z-index:45;backdrop-filter:blur(4px)}
+.ov.sh{display:block}
+.mc{flex:1;overflow-y:auto;padding:24px 28px 80px;scroll-behavior:smooth}
+.mc::-webkit-scrollbar{width:5px}
+.mc::-webkit-scrollbar-thumb{background:var(--g300);border-radius:3px}
+/* CARDS */
+.cd{background:var(--ca);border-radius:var(--rl);padding:22px;margin-bottom:18px;border:1px solid var(--bd);transition:box-shadow var(--d)}
+.cd:hover{box-shadow:var(--sm)}
+.ce{border-top:3px solid var(--ea)}.cg{border-top:3px solid var(--go)}.cn{border-top:3px solid var(--nb)}.cgr{border-top:3px solid var(--gr)}.cv{border-top:3px solid var(--vi)}.ct2{border-top:3px solid var(--te)}
+.ctt{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:9px;color:var(--tx)}
+.ctt i{color:var(--eb);font-size:13px}
+.sh2{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+.sh2 h2{font-size:20px;color:var(--tx);display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.3px}
+.sh2 h2 i{color:var(--go)}
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+/* FORM */
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.7px;font-family:var(--fm)}
+.fg input,.fg select{width:100%;padding:11px 14px;border:1.5px solid var(--bd);border-radius:10px;font-size:15px;font-family:var(--ff);color:var(--tx);background:var(--inp);transition:all .14s;outline:none}
+.fg input:focus,.fg select:focus{border-color:var(--ea);box-shadow:0 0 0 3px rgba(179,77,8,.1)}
+.fg input::placeholder{color:var(--mu)}
+.fr{display:grid;gap:12px}
+.fr.c2{grid-template-columns:1fr 1fr}.fr.c3{grid-template-columns:1fr 1fr 1fr}.fr.c4{grid-template-columns:1fr 1fr 1fr 1fr}
+/* BUTTONS */
+.btn{padding:10px 18px;border-radius:10px;border:none;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .14s;font-size:14px;font-family:var(--ff)}
+.btn:active{transform:scale(.97)}
+.be2{background:linear-gradient(135deg,var(--eb),var(--ea));color:#fff;box-shadow:0 2px 12px rgba(179,77,8,.28)}
+.be2:hover{box-shadow:0 4px 20px rgba(179,77,8,.4);transform:translateY(-1px)}
+.bh{background:transparent;border:1.5px solid var(--bd);color:var(--t2)}
+.bh:hover{background:var(--g100)}
+.bsm{padding:5px 12px;font-size:12.5px;border-radius:8px}
+.blg{padding:13px 24px;font-size:15px}
+/* RESULT BOX */
+.rb{background:#030D1A;color:#C0D4E8;border-radius:var(--rl);padding:17px 20px;font-family:var(--fm);font-size:13.5px;line-height:2.1;white-space:pre-wrap;overflow-x:auto;border:1px solid rgba(255,255,255,.06)}
+.ro{color:#F0A050}.rg{color:#E8C96A}.rk{color:#5ADE90}.rb2{color:#70BAFA}.rr{color:#F87171}.rm{color:#4E6A82}.rw{color:#fff;font-weight:700}
+/* TABLE */
+.tw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead{background:linear-gradient(90deg,var(--nv),var(--nl))}
+thead th{color:rgba(255,255,255,.9);padding:10px 14px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.9px;font-family:var(--fm);white-space:nowrap}
+tbody td{padding:9px 14px;border-bottom:1px solid var(--bd);color:var(--t2);font-size:14px}
+tbody tr:nth-child(even){background:var(--g50)}
+tbody tr:hover{background:rgba(179,77,8,.03)!important}
+td.mn{font-family:var(--fm);font-size:12.5px}
+td.bd{font-weight:700;color:var(--tx)}
+td.ok{color:var(--gr);font-weight:700}td.wn{color:#D97706;font-weight:700}td.cr{color:var(--rd);font-weight:700}
+/* BADGES */
+.bg2{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:700;font-family:var(--fm)}
+.be3{background:rgba(179,77,8,.1);color:var(--ea);border:1px solid rgba(179,77,8,.22)}
+.bg3{background:rgba(201,162,39,.1);color:#8B6F1A;border:1px solid rgba(201,162,39,.22)}
+.bn{background:rgba(26,63,107,.1);color:var(--nl);border:1px solid rgba(26,63,107,.22)}
+.bv{background:rgba(124,58,237,.1);color:var(--vi);border:1px solid rgba(124,58,237,.22)}
+.bt{background:rgba(14,110,130,.1);color:var(--te);border:1px solid rgba(14,110,130,.22)}
+.bgr2{background:rgba(21,128,61,.1);color:var(--gr);border:1px solid rgba(21,128,61,.22)}
+.br{background:rgba(185,28,28,.1);color:var(--rd);border:1px solid rgba(185,28,28,.22)}
+/* KPI */
+.kr{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px}
+.kp{background:var(--ca);padding:15px 18px;border-radius:var(--rl);box-shadow:var(--sh);border:1px solid var(--bd);position:relative;overflow:hidden}
+.kp::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px}
+.ke::before{background:linear-gradient(180deg,var(--eb),var(--ea))}
+.kg::before{background:linear-gradient(180deg,var(--gl),var(--go))}
+.kn::before{background:linear-gradient(180deg,var(--nb),var(--nv))}
+.kgr::before{background:linear-gradient(180deg,var(--gr),#047857)}
+.kl{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mu);font-weight:700;font-family:var(--fm)}
+.kv{font-size:23px;font-weight:800;color:var(--tx);margin:4px 0 2px;font-family:var(--fm);letter-spacing:-1px;line-height:1}
+.ks{font-size:11px;color:var(--mu)}
+/* ALERTS */
+.al{padding:12px 16px;border-radius:var(--r);margin-bottom:14px;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.7}
+.al i{flex-shrink:0;margin-top:2px}
+.ai{background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.22);color:var(--nb)}
+.ae{background:rgba(179,77,8,.06);border:1px solid rgba(179,77,8,.22);color:var(--ea)}
+.ag{background:rgba(201,162,39,.07);border:1px solid rgba(201,162,39,.24);color:#8B6F1A}
+.agr{background:rgba(21,128,61,.06);border:1px solid rgba(21,128,61,.22);color:var(--gr)}
+.ar{background:rgba(185,28,28,.06);border:1px solid rgba(185,28,28,.22);color:var(--rd)}
+/* TABS */
+.tabs{display:flex;gap:2px;margin-bottom:20px;border-bottom:2px solid var(--bd);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 18px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--mu);border:1px solid transparent;border-bottom:none;transition:all .14s;margin-bottom:-2px;white-space:nowrap;flex-shrink:0}
+.tab:hover{color:var(--tx);background:var(--g100)}
+.tab.active{color:var(--ea);background:var(--ca);border-color:var(--bd);border-bottom-color:var(--ca);box-shadow:0 -3px 0 var(--ea)}
+/* SVG DIAGRAMS */
+.diag{background:#EDF3FB;border-radius:12px;padding:12px;text-align:center;border:1px solid var(--bd);margin-bottom:16px}
+.diag svg{max-width:100%;height:auto}
+.dleg{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;font-size:12.5px;font-weight:600}
+/* CONVERSIONS */
+.cvg{margin-bottom:20px}
+.cvh{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--mu);margin-bottom:10px;font-family:var(--fm);display:flex;align-items:center;gap:8px}
+.cvh::after{content:'';flex:1;height:1px;background:var(--bd)}
+.cvgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.cvr{display:flex;align-items:center;gap:9px;background:var(--inp);border-radius:10px;padding:9px 14px;border:1.5px solid var(--bd);transition:border-color .13s}
+.cvr:focus-within{border-color:var(--ea);box-shadow:0 0 0 3px rgba(179,77,8,.09)}
+.cvr input{flex:1;border:none;background:transparent;font-size:15px;font-family:var(--fm);font-weight:600;color:var(--tx);outline:none;min-width:0}
+.cvr input:focus{color:var(--ea)}
+.cvr input::placeholder{font-weight:400;color:var(--mu);font-size:13.5px}
+.cvu{font-size:11.5px;font-weight:700;color:var(--t2);min-width:58px;font-family:var(--fm);text-align:right;flex-shrink:0;line-height:1.3}
+/* HERO */
+.hero{background:linear-gradient(150deg,#0B1D33 0%,#132D4F 65%,#0d2235 100%);border-radius:var(--rx);padding:22px 20px 18px;margin-bottom:20px;position:relative;overflow:hidden;color:#fff;border:1px solid rgba(255,255,255,.07)}
+.hwv{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--ea),var(--gl),var(--ea));background-size:200%;animation:wm 3s linear infinite}
+@keyframes wm{to{background-position:200% 0}}
+/* MODULE GRID */
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:26px}
+.mc2{background:var(--ca);border-radius:var(--rl);padding:20px;cursor:pointer;transition:all var(--d) var(--e);border:1.5px solid var(--bd)}
+.mc2:hover{transform:translateY(-3px);box-shadow:var(--sm);border-color:rgba(179,77,8,.35)}
+.mc2i{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:12px;transition:transform .15s var(--sp)}
+.mc2:hover .mc2i{transform:rotate(-8deg) scale(1.1)}
+.mc2t{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:5px}
+.mc2d{font-size:12px;color:var(--mu);line-height:1.6;margin-bottom:10px}
+/* BEARING */
+.bcard{background:linear-gradient(135deg,#0B1D33,#132D4F);border-radius:var(--rx);padding:20px;color:#fff;border:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.bcode{font-family:var(--fm);font-size:30px;font-weight:900;color:var(--eb);letter-spacing:2px;margin-bottom:6px}
+.bdims{display:flex;gap:11px;flex-wrap:wrap;margin:10px 0}
+.bdim{text-align:center;background:rgba(255,255,255,.07);border-radius:10px;padding:10px 14px;min-width:68px}
+.bdv{font-family:var(--fm);font-size:20px;font-weight:800;color:var(--eb);line-height:1}
+.bdl{font-size:9px;color:rgba(255,255,255,.32);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+/* TOAST */
+#toa{position:fixed;top:68px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:6px}
+.toast{padding:11px 16px;border-radius:10px;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;animation:tIn .28s var(--sp);box-shadow:var(--sl)}
+.tok{background:#15803D}.terr{background:#B91C1C}.tin{background:var(--nl)}
+@keyframes tIn{from{transform:translateX(60px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.mc>*:first-child{animation:pgIn .26s ease forwards}
+.hr{border:none;border-top:1px solid var(--bd);margin:16px 0}
+.scb{position:fixed;bottom:70px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--nv);color:#fff;border:none;font-size:13px;cursor:pointer;z-index:99;display:none;align-items:center;justify-content:center;box-shadow:var(--sm)}
+.scb:hover{background:var(--ea)}.scb.sh{display:flex}
+::selection{background:rgba(179,77,8,.18)}
+@media(max-width:768px){
+  .sb{transform:translateX(-100%);width:var(--sw)!important;z-index:55}
+  .sb.mob{transform:translateX(0)}
+  .stg{display:none}.mw{margin-left:0!important}
+  .mbb{display:flex}.tb{padding:0 12px 0 56px}
+  .mc{padding:14px 14px 80px}
+  .g2,.g3{grid-template-columns:1fr!important}
+  .fr.c2,.fr.c3,.fr.c4{grid-template-columns:1fr!important}
+  .fg input,.fg select{font-size:16px!important}
+  .mg{grid-template-columns:1fr 1fr!important}
+  .kr{grid-template-columns:1fr 1fr!important}}
+@media(max-width:480px){.mg{grid-template-columns:1fr!important}}
+@media print{.sb,.tb,.btn,.scb{display:none!important}.mw{margin-left:0!important}.mc{padding:0!important;overflow:visible!important;height:auto!important}body{overflow:visible!important;height:auto!important}}
+</style>
+</head>
+<body>
+<div class="ov" id="ov" onclick="cMob()"></div>
+<aside class="sb" id="sb">
+  <div class="sbr">
+    <svg width="36" height="36" viewBox="0 0 100 100"><defs><linearGradient id="lg1" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E8891A"/><stop offset="100%" stop-color="#B34D08"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#lg1)"/><line x1="23" y1="76" x2="23" y2="24" stroke="white" stroke-width="10" stroke-linecap="round"/><line x1="77" y1="24" x2="77" y2="76" stroke="white" stroke-width="10" stroke-linecap="round"/><line x1="23" y1="24" x2="77" y2="76" stroke="rgba(255,255,255,.82)" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="50" r="6" fill="#FCD34D"/></svg>
+    <div class="sbt"><div class="sbn">Manutenção<em>PRO</em></div><div class="sbg">Nexo · Industrial v2</div></div>
+    <button class="stg" onclick="togSB()"><i class="fa fa-chevron-left"></i></button>
+  </div>
+  <nav class="nsc">
+    <div class="ngl">Principal</div>
+    <div class="ni ac" onclick="nav('dashboard')"><span class="ico"><i class="fa fa-house"></i></span><span class="nl2">Dashboard</span><span class="tip">Dashboard</span></div>
+    <div class="ngl">Vedação</div>
+    <div class="ni" onclick="nav('oring')"><span class="ico"><i class="fa fa-circle-dot"></i></span><span class="nl2">O-Rings</span><span class="tip">O-Rings</span></div>
+    <div class="ni" onclick="nav('retentores')"><span class="ico"><i class="fa fa-ring"></i></span><span class="nl2">Retentores</span><span class="tip">Retentores</span></div>
+    <div class="ngl">Rolamentos</div>
+    <div class="ni" onclick="nav('rolamento')"><span class="ico"><i class="fa fa-gear"></i></span><span class="nl2">Decodificador</span><span class="tip">Decodificador</span></div>
+    <div class="ni" onclick="nav('rolamento_equiv')"><span class="ico"><i class="fa fa-right-left"></i></span><span class="nl2">Equivalência</span><span class="tip">Equivalência</span></div>
+    <div class="ni" onclick="nav('vida_l10')"><span class="ico"><i class="fa fa-clock-rotate-left"></i></span><span class="nl2">Vida L10</span><span class="tip">Vida L10</span></div>
+    <div class="ngl">Filtros</div>
+    <div class="ni" onclick="nav('filtros')"><span class="ico"><i class="fa fa-filter"></i></span><span class="nl2">Cross-Reference</span><span class="tip">Filtros</span></div>
+    <div class="ngl">Transmissão</div>
+    <div class="ni" onclick="nav('correias')"><span class="ico"><i class="fa fa-rotate"></i></span><span class="nl2">Correias &amp; Polias</span><span class="tip">Correias</span></div>
+    <div class="ni" onclick="nav('engrenagens')"><span class="ico"><i class="fa fa-cog"></i></span><span class="nl2">Engrenagens</span><span class="tip">Engrenagens</span></div>
+    <div class="ngl">Fixação</div>
+    <div class="ni" onclick="nav('torque')"><span class="ico"><i class="fa fa-wrench"></i></span><span class="nl2">Torque Parafusos</span><span class="tip">Torque</span></div>
+    <div class="ngl">Fluidos</div>
+    <div class="ni" onclick="nav('lubrificacao')"><span class="ico"><i class="fa fa-oil-can"></i></span><span class="nl2">Lubrificação</span><span class="tip">Lubrificação</span></div>
+    <div class="ni" onclick="nav('hidraulica')"><span class="ico"><i class="fa fa-droplet"></i></span><span class="nl2">Hidráulica</span><span class="tip">Hidráulica</span></div>
+    <div class="ngl">Elétrica</div>
+    <div class="ni" onclick="nav('motor')"><span class="ico"><i class="fa fa-bolt"></i></span><span class="nl2">Motor Elétrico</span><span class="tip">Motor</span></div>
+    <div class="ngl">Ferramentas</div>
+    <div class="ni" onclick="nav('conversoes')"><span class="ico"><i class="fa fa-calculator"></i></span><span class="nl2">Conversões</span><span class="tip">Conversões</span></div>
+  </nav>
+  <div class="sbf"><div class="sbfi"><div class="sba">D</div><div class="sbft"><div class="sbfn">Eng. Douglas Oliveira</div><div class="sbfs">Nexo Consultoria</div></div></div></div>
+</aside>
+<div class="mw" id="mw">
+  <header class="tb">
+    <button class="mbb" onclick="oMob()"><i class="fa fa-bars"></i></button>
+    <div class="tbl"><h1 id="ptitle">Dashboard</h1><p>// Nexo Consultoria · Manutenção Industrial v2</p></div>
+    <div class="tbr">
+      <button class="tbb" onclick="nav('conversoes')" title="Conversões"><i class="fa fa-calculator"></i></button>
+      <button class="tbb" onclick="window.print()" title="Imprimir"><i class="fa fa-print"></i></button>
+    </div>
+  </header>
+  <main class="mc" id="mc"></main>
+</div>
+<div id="toa"></div>
+<button class="scb" id="scb" onclick="document.getElementById('mc').scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-chevron-up"></i></button>
+<script>
+"use strict";
+
+// ── DATA ─────────────────────────────────────────────────────
+const AS568=[
+[1,1.24,1.78,4.80],[2,1.98,1.78,5.54],[3,2.84,1.78,6.40],[4,3.69,1.78,7.25],[5,4.47,1.78,8.03],
+[6,5.28,1.78,8.84],[7,6.07,1.78,9.63],[8,6.85,1.78,10.41],[9,7.65,1.78,11.21],[10,9.19,1.78,12.75],
+[11,10.77,1.78,14.33],[12,12.37,1.78,15.93],[13,13.94,1.78,17.50],[14,15.54,1.78,19.10],[15,17.12,1.78,20.68],
+[16,18.72,1.78,22.28],[17,20.29,1.78,23.85],[18,21.89,1.78,25.45],[19,23.47,1.78,27.03],[20,25.07,1.78,28.63],
+[21,26.64,1.78,30.20],[22,28.24,1.78,31.80],[23,29.87,1.78,33.43],[24,31.47,1.78,35.03],[25,34.65,1.78,38.21],
+[26,37.82,1.78,41.38],[27,44.17,1.78,47.73],[28,50.52,1.78,54.08],[29,56.87,1.78,60.43],[30,63.22,1.78,66.78],
+[101,5.28,2.62,10.52],[102,6.07,2.62,11.31],[103,7.65,2.62,12.89],[104,9.25,2.62,14.49],[105,10.82,2.62,16.06],
+[106,12.42,2.62,17.66],[107,13.97,2.62,19.21],[108,15.54,2.62,20.78],[109,17.12,2.62,22.36],[110,18.72,2.62,23.96],
+[111,20.29,2.62,25.53],[112,21.89,2.62,27.13],[113,23.47,2.62,28.71],[114,25.07,2.62,30.31],[115,26.64,2.62,31.88],
+[116,28.24,2.62,33.48],[117,29.87,2.62,35.11],[118,31.47,2.62,36.71],[119,34.65,2.62,39.89],[120,37.82,2.62,43.06],
+[121,41.00,2.62,46.24],[122,44.17,2.62,49.41],[123,47.35,2.62,52.59],[124,50.52,2.62,55.76],[125,53.70,2.62,58.94],
+[126,56.87,2.62,62.11],[127,63.22,2.62,68.46],[128,69.57,2.62,74.81],[129,75.92,2.62,81.16],[130,82.27,2.62,87.51],
+[201,12.42,3.53,19.48],[202,15.60,3.53,22.66],[203,18.77,3.53,25.83],[204,21.95,3.53,29.01],[205,25.12,3.53,32.18],
+[206,28.30,3.53,35.36],[207,31.47,3.53,38.53],[208,34.65,3.53,41.71],[209,37.82,3.53,44.88],[210,41.00,3.53,48.06],
+[211,44.17,3.53,51.23],[212,47.35,3.53,54.41],[213,50.52,3.53,57.58],[214,53.70,3.53,60.76],[215,56.87,3.53,63.93],
+[216,60.05,3.53,67.11],[217,63.22,3.53,70.28],[218,69.57,3.53,76.63],[219,75.92,3.53,82.98],[220,82.27,3.53,89.33],
+[221,88.62,3.53,95.68],[222,94.97,3.53,102.03],[223,101.32,3.53,108.38],[224,107.67,3.53,114.73],[225,114.02,3.53,121.08],
+[301,37.47,5.33,48.13],[302,44.04,5.33,54.70],[303,50.42,5.33,61.08],[304,56.77,5.33,67.43],[305,63.12,5.33,73.78],
+[306,69.44,5.33,80.10],[307,75.79,5.33,86.45],[308,82.14,5.33,92.80],[309,88.49,5.33,99.15],[310,94.84,5.33,105.50],
+[311,101.19,5.33,111.85],[312,107.54,5.33,118.20],[313,113.89,5.33,124.55],[314,120.24,5.33,130.90],[315,126.59,5.33,137.25],
+[316,132.94,5.33,143.60],[317,139.29,5.33,149.95],[318,152.02,5.33,162.68],[319,164.77,5.33,175.43],[320,177.47,5.33,188.13],
+];
+
+const BDB={
+'6000':[10,26,8],'6001':[12,28,8],'6002':[15,32,9],'6003':[17,35,10],'6004':[20,42,12],
+'6005':[25,47,12],'6006':[30,55,13],'6007':[35,62,14],'6008':[40,68,15],'6009':[45,75,16],
+'6010':[50,80,16],'6011':[55,90,18],'6012':[60,95,18],'6013':[65,100,18],'6014':[70,110,20],
+'6200':[10,30,9],'6201':[12,32,10],'6202':[15,35,11],'6203':[17,40,12],'6204':[20,47,14],
+'6205':[25,52,15],'6206':[30,62,16],'6207':[35,72,17],'6208':[40,80,18],'6209':[45,85,19],
+'6210':[50,90,20],'6211':[55,100,21],'6212':[60,110,22],'6213':[65,120,23],'6214':[70,125,24],
+'6215':[75,130,25],'6216':[80,140,26],'6217':[85,150,28],'6218':[90,160,30],'6220':[100,180,34],
+'6300':[10,35,11],'6301':[12,37,12],'6302':[15,42,13],'6303':[17,47,14],'6304':[20,52,15],
+'6305':[25,62,17],'6306':[30,72,19],'6307':[35,80,21],'6308':[40,90,23],'6309':[45,100,25],
+'6310':[50,110,27],'6311':[55,120,29],'6312':[60,130,31],'6313':[65,140,33],'6314':[70,150,35],
+'22205':[25,52,18],'22206':[30,62,20],'22207':[35,72,23],'22208':[40,80,23],'22209':[45,85,23],
+'22210':[50,90,23],'22211':[55,100,25],'22212':[60,110,28],'22213':[65,120,31],'22215':[75,130,31],
+'22216':[80,140,33],'22217':[85,150,36],'22218':[90,160,40],'22220':[100,180,46],
+'30206':[30,62,16],'30207':[35,72,18],'30208':[40,80,18],'30209':[45,85,19],'30210':[50,90,20],
+'32206':[30,62,21],'32207':[35,72,23],'32208':[40,80,24],'32209':[45,85,24],'32210':[50,90,24],
+'NU205':[25,52,15],'NU206':[30,62,16],'NU207':[35,72,17],'NU208':[40,80,18],'NU209':[45,85,19],
+'NU210':[50,90,20],'NU211':[55,100,21],'NU212':[60,110,22],'NU214':[70,125,24],
+'51205':[25,47,15],'51206':[30,52,16],'51207':[35,62,18],'51208':[40,68,19],'51209':[45,73,20],
+};
+
+const EQV={
+'6205':{skf:'6205',fag:'6205',nsk:'6205',ntn:'6205',ina:'6205',timken:'200PP'},
+'6206':{skf:'6206',fag:'6206',nsk:'6206',ntn:'6206',ina:'6206',timken:'206PP'},
+'6207':{skf:'6207',fag:'6207',nsk:'6207',ntn:'6207',ina:'6207',timken:'207PP'},
+'6208':{skf:'6208',fag:'6208',nsk:'6208',ntn:'6208',ina:'6208',timken:'208PP'},
+'6305':{skf:'6305',fag:'6305',nsk:'6305',ntn:'6305',ina:'6305',timken:'305PP'},
+'6306':{skf:'6306',fag:'6306',nsk:'6306',ntn:'6306',ina:'6306',timken:'306PP'},
+'6307':{skf:'6307',fag:'6307',nsk:'6307',ntn:'6307',ina:'6307',timken:'307PP'},
+'22206':{skf:'22206E',fag:'22206-E1',nsk:'22206EAE4',ntn:'22206BL1',ina:'22206',timken:'22206YM'},
+'22208':{skf:'22208E',fag:'22208-E1',nsk:'22208EAE4',ntn:'22208BL1',ina:'22208',timken:'22208YM'},
+'22210':{skf:'22210E',fag:'22210-E1',nsk:'22210EAE4',ntn:'22210BL1',ina:'22210',timken:'22210YM'},
+'22212':{skf:'22212E',fag:'22212-E1',nsk:'22212EAE4',ntn:'22212BL1',ina:'22212',timken:'22212YM'},
+'22216':{skf:'22216E',fag:'22216-E1',nsk:'22216EAE4',ntn:'22216BL1',ina:'22216',timken:'22216YM'},
+'30206':{skf:'30206J2',fag:'30206-A',nsk:'30206',ntn:'30206',ina:'30206',timken:'30206'},
+'30208':{skf:'30208J2',fag:'30208-A',nsk:'30208',ntn:'30208',ina:'30208',timken:'30208'},
+'32206':{skf:'32206J2',fag:'32206-A',nsk:'32206',ntn:'32206',ina:'32206',timken:'32206'},
+'NU206':{skf:'NU206ECP',fag:'NU206-E-TVP2',nsk:'NU206ET',ntn:'NU206ET2',ina:'NU206',timken:'N206E'},
+'NU207':{skf:'NU207ECP',fag:'NU207-E-TVP2',nsk:'NU207ET',ntn:'NU207ET2',ina:'NU207',timken:'N207E'},
+'NU208':{skf:'NU208ECP',fag:'NU208-E-TVP2',nsk:'NU208ET',ntn:'NU208ET2',ina:'NU208',timken:'N208E'},
+'NU210':{skf:'NU210ECP',fag:'NU210-E-TVP2',nsk:'NU210ET',ntn:'NU210ET2',ina:'NU210',timken:'N210E'},
+};
+
+const TORQUE={
+'M3':{'4.6':0.5,'6.8':0.8,'8.8':1.2,'10.9':1.7,'12.9':2.0},
+'M4':{'4.6':1.2,'6.8':2.0,'8.8':2.9,'10.9':4.2,'12.9':4.9},
+'M5':{'4.6':2.4,'6.8':4.0,'8.8':5.7,'10.9':8.3,'12.9':9.8},
+'M6':{'4.6':4.1,'6.8':6.9,'8.8':9.8,'10.9':14,'12.9':16.5},
+'M8':{'4.6':10,'6.8':17,'8.8':24,'10.9':34,'12.9':40},
+'M10':{'4.6':20,'6.8':33,'8.8':48,'10.9':68,'12.9':80},
+'M12':{'4.6':35,'6.8':58,'8.8':84,'10.9':118,'12.9':140},
+'M14':{'4.6':55,'6.8':92,'8.8':132,'10.9':188,'12.9':220},
+'M16':{'4.6':85,'6.8':143,'8.8':205,'10.9':290,'12.9':340},
+'M18':{'4.6':115,'6.8':195,'8.8':280,'10.9':390,'12.9':460},
+'M20':{'4.6':165,'6.8':275,'8.8':395,'10.9':555,'12.9':650},
+'M24':{'4.6':280,'6.8':470,'8.8':675,'10.9':950,'12.9':1100},
+'M27':{'4.6':410,'6.8':680,'8.8':975,'10.9':1380,'12.9':1600},
+'M30':{'4.6':560,'6.8':930,'8.8':1330,'10.9':1880,'12.9':2200},
+'M36':{'4.6':960,'6.8':1600,'8.8':2300,'10.9':3250,'12.9':3800},
+'M42':{'4.6':1530,'6.8':2560,'8.8':3700,'10.9':5250,'12.9':6100},
+'M48':{'4.6':2250,'6.8':3760,'8.8':5400,'10.9':7650,'12.9':8950},
+'M56':{'4.6':4000,'6.8':6700,'8.8':9600,'10.9':13500,'12.9':15800},
+'M64':{'4.6':6000,'6.8':10000,'8.8':14500,'10.9':20500,'12.9':24000},
+};
+
+const FILTROS=[
+{h:'0030D003BN/HC',p:'928625',d:'P566262',pal:'HC8300FDP3H',r:'-',m:3,t:'retorno'},
+{h:'0030D005BN/HC',p:'928626',d:'P566263',pal:'HC8300FDP5H',r:'-',m:5,t:'retorno'},
+{h:'0030D010BN/HC',p:'928627',d:'P171738',pal:'HC8300FUP8H',r:'R901025298',m:10,t:'retorno'},
+{h:'0030D025BN/HC',p:'928629',d:'P171742',pal:'HC8300FUP26H',r:'R901025300',m:25,t:'retorno'},
+{h:'0060D003BN/HC',p:'928818',d:'P566268',pal:'HC8304FDP3H',r:'-',m:3,t:'retorno'},
+{h:'0060D005BN/HC',p:'928819',d:'P566269',pal:'HC8304FDP5H',r:'-',m:5,t:'retorno'},
+{h:'0060D010BN/HC',p:'928820',d:'P171739',pal:'HC8304FUP8H',r:'R901025302',m:10,t:'retorno'},
+{h:'0060D025BN/HC',p:'928821',d:'P171743',pal:'HC8304FUP26H',r:'R901025304',m:25,t:'retorno'},
+{h:'0095D003BN/HC',p:'929871',d:'P566264',pal:'HC8314FDP3H',r:'-',m:3,t:'retorno'},
+{h:'0095D010BN/HC',p:'929873',d:'P566266',pal:'HC8314FUP8H',r:'-',m:10,t:'retorno'},
+{h:'0110D010BN/HC',p:'929869',d:'P171740',pal:'HC8314FUP8H',r:'R901025306',m:10,t:'retorno'},
+{h:'0110D025BN/HC',p:'929870',d:'P171744',pal:'HC8314FUP26H',r:'R901025308',m:25,t:'retorno'},
+{h:'0160D003BN/HC',p:'929896',d:'P165336',pal:'HC2216FKS3H',r:'R901025309',m:3,t:'retorno'},
+{h:'0160D005BN/HC',p:'929897',d:'P165337',pal:'HC2216FKS5H',r:'R901025310',m:5,t:'retorno'},
+{h:'0160D010BN/HC',p:'929899',d:'P163903',pal:'HC2216FKS3H',r:'R901025310',m:10,t:'retorno'},
+{h:'0160D025BN/HC',p:'929906',d:'P165342',pal:'HC2216FKS26H',r:'R901025312',m:25,t:'retorno'},
+{h:'0240D003BN/HC',p:'929905',d:'P165345',pal:'HC2235FKS3H',r:'R901025313',m:3,t:'retorno'},
+{h:'0240D010BN/HC',p:'929900',d:'P165338',pal:'HC2235FKS3H',r:'R901025314',m:10,t:'retorno'},
+{h:'0240D025BN/HC',p:'929907',d:'P165343',pal:'HC2235FKS26H',r:'R901025316',m:25,t:'retorno'},
+{h:'0330D010BN/HC',p:'929901',d:'P165339',pal:'HC2246FKS3H',r:'R901025318',m:10,t:'retorno'},
+{h:'0330D025BN/HC',p:'929909',d:'P165344',pal:'HC2246FKS26H',r:'R901025320',m:25,t:'retorno'},
+{h:'0500D010BN/HC',p:'929902',d:'P165340',pal:'HC2257FKS3H',r:'R901025322',m:10,t:'retorno'},
+{h:'0500D025BN/HC',p:'929910',d:'P165348',pal:'HC2257FKS26H',r:'R901025324',m:25,t:'retorno'},
+{h:'0660D010BN/HC',p:'929903',d:'P165341',pal:'HC2268FKS3H',r:'R901025326',m:10,t:'retorno'},
+{h:'0660D025BN/HC',p:'929904',d:'P165346',pal:'HC2268FKS26H',r:'R901025328',m:25,t:'retorno'},
+{h:'0160R010BN/HC',p:'929880',d:'P165312',pal:'HC2196FKN8H',r:'R901025350',m:10,t:'alta-pressao'},
+{h:'0240R010BN/HC',p:'929881',d:'P165313',pal:'HC2196FKN8H',r:'R901025352',m:10,t:'alta-pressao'},
+{h:'0330R010BN/HC',p:'929884',d:'P165316',pal:'HC2196FKN8H',r:'R901025358',m:10,t:'alta-pressao'},
+{h:'0330R020BN/HC',p:'929889',d:'P165321',pal:'HC2246FKN13H',r:'R901025374',m:20,t:'alta-pressao'},
+{h:'0500R010BN/HC',p:'929883',d:'P165315',pal:'HC2196FKN8H',r:'R901025356',m:10,t:'alta-pressao'},
+{h:'0660R010BN/HC',p:'929885',d:'P165317',pal:'HC2196FKN8H',r:'R901025360',m:10,t:'alta-pressao'},
+{h:'1300R010BN/HC',p:'929886',d:'P165318',pal:'HC2216FKN8H',r:'R901025364',m:10,t:'alta-pressao'},
+{h:'1300R025BN/HC',p:'929890',d:'P165322',pal:'HC2216FKN26H',r:'R901025366',m:25,t:'alta-pressao'},
+{h:'2600R010BN/HC',p:'929887',d:'P165319',pal:'HC2235FKN8H',r:'R901025368',m:10,t:'alta-pressao'},
+{h:'2600R025BN/HC',p:'929891',d:'P165323',pal:'HC2235FKN26H',r:'R901025370',m:25,t:'alta-pressao'},
+{h:'3300R010BN/HC',p:'929888',d:'P165320',pal:'HC2246FKN8H',r:'R901025372',m:10,t:'alta-pressao'},
+{h:'3300R025BN/HC',p:'929892',d:'P165324',pal:'HC2246FKN26H',r:'R901025373',m:25,t:'alta-pressao'},
+{h:'2020SM-OR',p:'2020SM',d:'R000135',pal:'-',r:'-',m:30,t:'combustivel'},
+{h:'2020TM-OR',p:'2020TM',d:'R000136',pal:'-',r:'-',m:10,t:'combustivel'},
+{h:'2040SM-OR',p:'2040SM',d:'R000137',pal:'-',r:'-',m:30,t:'combustivel'},
+{h:'2040TM-OR',p:'2040TM',d:'R000138',pal:'-',r:'-',m:10,t:'combustivel'},
+{h:'R120T',p:'R120T',d:'P566310',pal:'-',r:'-',m:30,t:'combustivel'},
+{h:'R120P',p:'R120P',d:'P566311',pal:'-',r:'-',m:10,t:'combustivel'},
+{h:'R20T',p:'R20T',d:'P566312',pal:'-',r:'-',m:30,t:'combustivel'},
+{h:'R20P',p:'R20P',d:'P566313',pal:'-',r:'-',m:10,t:'combustivel'},
+{h:'R45T',p:'R45T',d:'P566314',pal:'-',r:'-',m:30,t:'combustivel'},
+{h:'R45P',p:'R45P',d:'P566315',pal:'-',r:'-',m:10,t:'combustivel'},
+{h:'S3228',p:'S3228',d:'P566320',pal:'-',r:'-',m:30,t:'succao'},
+{h:'S3240',p:'S3240',d:'P566321',pal:'-',r:'-',m:40,t:'succao'},
+{h:'T750',p:'T750',d:'P566322',pal:'-',r:'-',m:100,t:'succao'},
+{h:'T1250',p:'T1250',d:'P566323',pal:'-',r:'-',m:100,t:'succao'},
+{h:'P164375',p:'-',d:'P164375',pal:'HC0023FKS18H',r:'-',m:3,t:'retorno'},
+{h:'P164386',p:'-',d:'P164386',pal:'HC0023FKS36H',r:'-',m:10,t:'retorno'},
+{h:'P165631',p:'-',d:'P165631',pal:'HC2216FKS13H',r:'-',m:10,t:'retorno'},
+{h:'P165632',p:'-',d:'P165632',pal:'HC2235FKS13H',r:'-',m:10,t:'retorno'},
+{h:'P165633',p:'-',d:'P165633',pal:'HC2246FKS13H',r:'-',m:10,t:'retorno'},
+{h:'H601/4',p:'H601/4',d:'P165010',pal:'-',r:'-',m:10,t:'retorno'},
+{h:'H603/2',p:'H603/2',d:'P165011',pal:'-',r:'-',m:25,t:'retorno'},
+{h:'H603/4',p:'H603/4',d:'P165012',pal:'-',r:'-',m:25,t:'retorno'},
+{h:'H931/8',p:'H931/8',d:'P164888',pal:'-',r:'-',m:10,t:'retorno'},
+{h:'H932/5',p:'H932/5',d:'P164889',pal:'-',r:'-',m:25,t:'retorno'},
+{h:'HF6553',p:'HF6553',d:'-',pal:'HC8304FUP8H',r:'-',m:10,t:'retorno'},
+{h:'HF6586',p:'HF6586',d:'-',pal:'HC8314FUP8H',r:'-',m:10,t:'retorno'},
+{h:'HF6547',p:'HF6547',d:'-',pal:'HC2216FKS3H',r:'-',m:10,t:'retorno'},
+{h:'HF35346',p:'HF35346',d:'-',pal:'-',r:'-',m:3,t:'alta-pressao'},
+{h:'HF35479',p:'HF35479',d:'-',pal:'-',r:'-',m:6,t:'alta-pressao'},
+{h:'01.E250.10VG',p:'-',d:'-',pal:'HC2216FKN8H',r:'-',m:10,t:'alta-pressao'},
+{h:'01.E500.10VG',p:'-',d:'-',pal:'HC2235FKN8H',r:'-',m:10,t:'alta-pressao'},
+{h:'01.E650.10VG',p:'-',d:'-',pal:'HC2246FKN8H',r:'-',m:10,t:'alta-pressao'},
+{h:'300194',p:'300194',d:'-',pal:'-',r:'-',m:10,t:'retorno'},
+{h:'309437',p:'309437',d:'-',pal:'-',r:'-',m:6,t:'retorno'},
+];
+
+const CGROUPS=[
+{id:'pres',title:'PRESSÃO',units:[{l:'bar',f:1},{l:'psi',f:14.5038},{l:'kgf/cm²',f:1.01972},{l:'MPa',f:0.1},{l:'kPa',f:100},{l:'atm',f:0.986923},{l:'mmHg',f:750.062},{l:'Pa',f:100000}]},
+{id:'temp',title:'TEMPERATURA',special:'temp',units:[{l:'°C'},{l:'°F'},{l:'K'}]},
+{id:'visc',title:'VISCOSIDADE CINEMÁTICA',units:[{l:'cSt (mm²/s)',f:1},{l:'m²/s',f:1e-6},{l:'SSU',f:4.635}]},
+{id:'pot',title:'POTÊNCIA',units:[{l:'kW',f:1},{l:'CV',f:1.35962},{l:'HP',f:1.34102},{l:'W',f:1000},{l:'kcal/h',f:859.845},{l:'BTU/h',f:3412.14}]},
+{id:'torq',title:'TORQUE',units:[{l:'N·m',f:1},{l:'kgf·m',f:0.101972},{l:'kgf·cm',f:10.1972},{l:'lbf·ft',f:0.737562},{l:'lbf·in',f:8.85075}]},
+{id:'forca',title:'FORÇA',units:[{l:'N',f:1},{l:'kN',f:0.001},{l:'kgf',f:0.101972},{l:'lbf',f:0.224809},{l:'tonf',f:0.000102}]},
+{id:'comp',title:'COMPRIMENTO',units:[{l:'mm',f:1},{l:'cm',f:0.1},{l:'m',f:0.001},{l:'in',f:0.0393701},{l:'ft',f:0.00328084}]},
+{id:'vazao',title:'VAZÃO VOLUMÉTRICA',units:[{l:'L/min',f:1},{l:'m³/h',f:0.06},{l:'m³/s',f:1/60000},{l:'GPM (EUA)',f:0.264172},{l:'L/s',f:1/60}]},
+{id:'vel',title:'VELOCIDADE LINEAR',units:[{l:'m/s',f:1},{l:'km/h',f:3.6},{l:'ft/min',f:196.85},{l:'m/min',f:60}]},
+{id:'massa',title:'MASSA',units:[{l:'kg',f:1},{l:'g',f:1000},{l:'lb',f:2.20462},{l:'t',f:0.001},{l:'oz',f:35.274}]},
+{id:'rpm',title:'VELOCIDADE ANGULAR',units:[{l:'rpm',f:1},{l:'rad/s',f:Math.PI/30},{l:'rps',f:1/60},{l:'°/s',f:6}]},
+{id:'area',title:'ÁREA',units:[{l:'cm²',f:1},{l:'mm²',f:100},{l:'m²',f:0.0001},{l:'in²',f:0.155},{l:'ft²',f:0.00108}]},
+];
+
+// ── SVG DIAGRAMS ──────────────────────────────────────────────
+function svgOR(){return `<div class="diag"><svg width="420" height="200" viewBox="0 0 420 200" font-family="'Inter',sans-serif">
+<defs>
+<marker id="a1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+<marker id="a2" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#2563EB"/></marker>
+<marker id="a3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#15803D"/></marker>
+<marker id="a4" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#15803D"/></marker>
+<marker id="a5" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0,0 L3,6 L6,0 Z" fill="#B34D08"/></marker>
+<marker id="a6" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto"><path d="M0,6 L3,0 L6,6 Z" fill="#B34D08"/></marker>
+<marker id="a7" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0,0 L3,6 L6,0 Z" fill="#7C3AED"/></marker>
+<marker id="a8" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto"><path d="M0,6 L3,0 L6,6 Z" fill="#7C3AED"/></marker>
+</defs>
+<rect x="30" y="30" width="360" height="140" rx="4" fill="#E8EDF4" stroke="#B0BDD0" stroke-width="1.5"/>
+<rect x="150" y="30" width="120" height="85" rx="2" fill="#C8D4E2" stroke="#8899BB" stroke-width="1"/>
+<circle cx="210" cy="97" r="28" fill="#E8891A" opacity=".85" stroke="#B34D08" stroke-width="2"/>
+<rect x="30" y="115" width="360" height="55" rx="4" fill="#D0D8E4" stroke="#B0BDD0" stroke-width="1.5"/>
+<line x1="150" y1="22" x2="270" y2="22" stroke="#2563EB" stroke-width="1.5" marker-end="url(#a1)" marker-start="url(#a2)"/>
+<text x="210" y="16" text-anchor="middle" fill="#2563EB" font-size="12" font-weight="700">OD</text>
+<line x1="170" y1="174" x2="250" y2="174" stroke="#15803D" stroke-width="1.5" marker-end="url(#a3)" marker-start="url(#a4)"/>
+<text x="210" y="189" text-anchor="middle" fill="#15803D" font-size="12" font-weight="700">ID</text>
+<line x1="338" y1="69" x2="338" y2="125" stroke="#B34D08" stroke-width="1.5" marker-end="url(#a5)" marker-start="url(#a6)"/>
+<text x="360" y="101" text-anchor="middle" fill="#B34D08" font-size="12" font-weight="700">CS</text>
+<line x1="100" y1="30" x2="100" y2="115" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a7)" marker-start="url(#a8)"/>
+<text x="80" y="77" text-anchor="middle" fill="#7C3AED" font-size="10" font-weight="700">prof.</text>
+<text x="80" y="89" text-anchor="middle" fill="#7C3AED" font-size="10" font-weight="700">canal</text>
+<text x="210" y="100" text-anchor="middle" fill="white" font-size="11" font-weight="700">O-Ring</text>
+<text x="25" y="60" fill="#445566" font-size="11" font-weight="600">Alojamento</text>
+<text x="25" y="148" fill="#445566" font-size="11" font-weight="600">Eixo/Pistão</text>
+</svg>
+<div class="dleg"><span style="color:#2563EB">● OD = Diâm. Externo</span><span style="color:#15803D">● ID = Diâm. Interno</span><span style="color:#B34D08">● CS = Seção transversal</span><span style="color:#7C3AED">● Prof. canal ≈ 0.8×CS</span></div></div>`;}
+
+function svgRet(){return `<div class="diag"><svg width="380" height="175" viewBox="0 0 380 175" font-family="'Inter',sans-serif">
+<defs>
+<marker id="ra1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+<marker id="ra2" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#2563EB"/></marker>
+<marker id="ra3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#B34D08"/></marker>
+<marker id="ra4" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#B34D08"/></marker>
+<marker id="ra5" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0,0 L3,6 L6,0 Z" fill="#15803D"/></marker>
+<marker id="ra6" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto"><path d="M0,6 L3,0 L6,6 Z" fill="#15803D"/></marker>
+</defs>
+<rect x="110" y="18" width="160" height="139" rx="3" fill="#E2E8F4" stroke="#A0B0C8" stroke-width="1.5"/>
+<rect x="148" y="18" width="84" height="139" rx="2" fill="#C0CCE0" stroke="#9AAABB" stroke-width="1"/>
+<rect x="110" y="48" width="160" height="80" rx="2" fill="#1A3F6B" opacity=".85"/>
+<ellipse cx="190" cy="88" rx="11" ry="40" fill="#E8891A" opacity=".9"/>
+<circle cx="190" cy="88" r="7" fill="none" stroke="#FCD34D" stroke-width="2" stroke-dasharray="3,2"/>
+<line x1="110" y1="10" x2="270" y2="10" stroke="#2563EB" stroke-width="1.5" marker-end="url(#ra1)" marker-start="url(#ra2)"/>
+<text x="190" y="6" text-anchor="middle" fill="#2563EB" font-size="12" font-weight="700">D (diâm. externo)</text>
+<line x1="148" y1="165" x2="232" y2="165" stroke="#B34D08" stroke-width="1.5" marker-end="url(#ra3)" marker-start="url(#ra4)"/>
+<text x="190" y="175" text-anchor="middle" fill="#B34D08" font-size="12" font-weight="700">d (diâm. eixo)</text>
+<line x1="300" y1="48" x2="300" y2="128" stroke="#15803D" stroke-width="1.5" marker-end="url(#ra5)" marker-start="url(#ra6)"/>
+<text x="320" y="90" fill="#15803D" font-size="12" font-weight="700">B</text>
+<text x="60" y="92" fill="#445566" font-size="11">Carcaça</text>
+<text x="60" y="105" fill="#445566" font-size="11">metal</text>
+</svg>
+<div class="dleg"><span style="color:#2563EB">● D = Diâm. Externo (alojamento)</span><span style="color:#B34D08">● d = Diâm. Eixo (lábio)</span><span style="color:#15803D">● B = Largura</span></div></div>`;}
+
+function svgRol(){return `<div class="diag"><svg width="360" height="200" viewBox="0 0 360 200" font-family="'Inter',sans-serif">
+<defs>
+<marker id="rb1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+<marker id="rb2" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#2563EB"/></marker>
+<marker id="rb3" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0,0 L3,6 L6,0 Z" fill="#15803D"/></marker>
+<marker id="rb4" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto"><path d="M0,6 L3,0 L6,6 Z" fill="#15803D"/></marker>
+</defs>
+<circle cx="180" cy="100" r="75" fill="none" stroke="#B34D08" stroke-width="18"/>
+<circle cx="180" cy="100" r="38" fill="none" stroke="#1A3F6B" stroke-width="14"/>
+<circle cx="180" cy="25" r="8" fill="#8899BB"/><circle cx="233" cy="52" r="8" fill="#8899BB"/>
+<circle cx="255" cy="100" r="8" fill="#8899BB"/><circle cx="233" cy="148" r="8" fill="#8899BB"/>
+<circle cx="180" cy="175" r="8" fill="#8899BB"/><circle cx="127" cy="148" r="8" fill="#8899BB"/>
+<circle cx="105" cy="100" r="8" fill="#8899BB"/><circle cx="127" cy="52" r="8" fill="#8899BB"/>
+<line x1="142" y1="100" x2="218" y2="100" stroke="#2563EB" stroke-width="1.5" marker-end="url(#rb1)" marker-start="url(#rb2)"/>
+<text x="180" y="95" text-anchor="middle" fill="#2563EB" font-size="11" font-weight="700">d (furo)</text>
+<line x1="20" y1="100" x2="105" y2="100" stroke="#B34D08" stroke-width="1.5" stroke-dasharray="3,2"/>
+<line x1="255" y1="100" x2="340" y2="100" stroke="#B34D08" stroke-width="1.5" stroke-dasharray="3,2"/>
+<text x="8" y="88" fill="#B34D08" font-size="12" font-weight="700">D</text>
+<text x="8" y="102" fill="#B34D08" font-size="10">(ext.)</text>
+<line x1="328" y1="25" x2="328" y2="175" stroke="#15803D" stroke-width="1.5" marker-end="url(#rb3)" marker-start="url(#rb4)"/>
+<text x="345" y="104" fill="#15803D" font-size="12" font-weight="700">B</text>
+<text x="74" y="138" fill="#B34D08" font-size="10" font-weight="600">Anel ext.</text>
+<text x="156" y="138" fill="#1A3F6B" font-size="10" font-weight="600">Anel int.</text>
+</svg>
+<div class="dleg"><span style="color:#2563EB">● d = Diâm. furo (bore)</span><span style="color:#B34D08">● D = Diâm. externo</span><span style="color:#15803D">● B = Largura</span></div></div>`;}
+
+function svgCor(){return `<div class="diag"><svg width="400" height="155" viewBox="0 0 400 155" font-family="'Inter',sans-serif">
+<defs>
+<marker id="rc1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#15803D"/></marker>
+<marker id="rc2" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#15803D"/></marker>
+</defs>
+<line x1="80" y1="52" x2="315" y2="37" stroke="#444" stroke-width="5" stroke-linecap="round"/>
+<line x1="80" y1="100" x2="315" y2="115" stroke="#444" stroke-width="5" stroke-linecap="round"/>
+<circle cx="70" cy="76" r="38" fill="#E2E8F4" stroke="#B34D08" stroke-width="3"/>
+<circle cx="70" cy="76" r="8" fill="#B34D08"/>
+<circle cx="320" cy="76" r="24" fill="#E2E8F4" stroke="#1A3F6B" stroke-width="2.5"/>
+<circle cx="320" cy="76" r="6" fill="#1A3F6B"/>
+<text x="35" y="25" fill="#B34D08" font-size="11" font-weight="700">n₁ (motora)</text>
+<text x="56" y="38" fill="#B34D08" font-size="12" font-weight="700">D₁</text>
+<text x="298" y="25" fill="#2563EB" font-size="11" font-weight="700">n₂</text>
+<text x="308" y="38" fill="#2563EB" font-size="12" font-weight="700">D₂</text>
+<line x1="70" y1="142" x2="320" y2="142" stroke="#15803D" stroke-width="1.5" marker-end="url(#rc1)" marker-start="url(#rc2)"/>
+<text x="195" y="138" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700">C (distância entre centros)</text>
+</svg>
+<div class="dleg"><span style="color:#B34D08">● D₁ = polia motora</span><span style="color:#2563EB">● D₂ = polia movida</span><span style="color:#15803D">● C = dist. centros</span><span style="color:#444">● i = D₂/D₁ = n₁/n₂</span></div></div>`;}
+
+function svgEng(){return `<div class="diag"><svg width="380" height="168" viewBox="0 0 380 168" font-family="'Inter',sans-serif">
+<defs>
+<marker id="re1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#B34D08"/></marker>
+<marker id="re2" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#B34D08"/></marker>
+<marker id="re3" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0,0 L3,6 L6,0 Z" fill="#15803D"/></marker>
+<marker id="re4" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto"><path d="M0,6 L3,0 L6,6 Z" fill="#15803D"/></marker>
+</defs>
+<circle cx="115" cy="84" r="55" fill="none" stroke="#B34D08" stroke-width="2" stroke-dasharray="4,2"/>
+<circle cx="115" cy="84" r="48" fill="#EEF4FB" stroke="#B34D08" stroke-width="3"/>
+<circle cx="115" cy="84" r="11" fill="#B34D08"/>
+<circle cx="258" cy="84" r="35" fill="none" stroke="#1A3F6B" stroke-width="2" stroke-dasharray="4,2"/>
+<circle cx="258" cy="84" r="29" fill="#EEF4FB" stroke="#1A3F6B" stroke-width="2.5"/>
+<circle cx="258" cy="84" r="8" fill="#1A3F6B"/>
+<circle cx="163" cy="84" r="5" fill="#E8891A"/>
+<line x1="55" y1="84" x2="163" y2="84" stroke="#B34D08" stroke-width="1.5" marker-end="url(#re1)" marker-start="url(#re2)"/>
+<text x="109" y="79" fill="#B34D08" font-size="11" font-weight="700">Dp₁/2</text>
+<line x1="163" y1="74" x2="258" y2="74" stroke="#1A3F6B" stroke-width="1.5"/>
+<text x="210" y="71" text-anchor="middle" fill="#1A3F6B" font-size="11" font-weight="700">Dp₂/2</text>
+<line x1="115" y1="152" x2="258" y2="152" stroke="#15803D" stroke-width="1.5" marker-end="url(#re3)" marker-start="url(#re4)"/>
+<text x="186" y="148" text-anchor="middle" fill="#15803D" font-size="11" font-weight="700">C = (Dp₁+Dp₂)/2</text>
+<text x="91" y="87" fill="white" font-size="11" font-weight="700">Z₁</text>
+<text x="249" y="87" fill="white" font-size="11" font-weight="700">Z₂</text>
+<text x="25" y="38" fill="#E8891A" font-size="10">Da=Dp+2m</text>
+<text x="295" y="50" fill="#7C3AED" font-size="10">h=2.25m</text>
+</svg>
+<div class="dleg"><span style="color:#B34D08">● Dp = m·Z</span><span style="color:#E8891A">● Da = Dp+2m</span><span style="color:#7C3AED">● Df = Dp-2.5m</span><span style="color:#15803D">● C = (Dp₁+Dp₂)/2</span></div></div>`;}
+
+function svgPar(){return `<div class="diag"><svg width="360" height="155" viewBox="0 0 360 155" font-family="'Inter',sans-serif">
+<defs>
+<marker id="rp1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#B34D08"/></marker>
+<marker id="rp2" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#B34D08"/></marker>
+</defs>
+<rect x="55" y="35" width="60" height="34" rx="4" fill="#B34D08" opacity=".85"/>
+<text x="85" y="57" text-anchor="middle" fill="white" font-size="11" font-weight="700">Cabeça</text>
+<rect x="74" y="69" width="22" height="65" fill="#445566"/>
+<g stroke="#C0CCE0" stroke-width="1.5" fill="none">
+<line x1="74" y1="76" x2="96" y2="76"/><line x1="74" y1="83" x2="96" y2="83"/><line x1="74" y1="90" x2="96" y2="90"/><line x1="74" y1="97" x2="96" y2="97"/><line x1="74" y1="104" x2="96" y2="104"/><line x1="74" y1="111" x2="96" y2="111"/><line x1="74" y1="118" x2="96" y2="118"/>
+</g>
+<rect x="68" y="122" width="34" height="18" rx="3" fill="#8899BB"/>
+<text x="85" y="134" text-anchor="middle" fill="white" font-size="9" font-weight="700">Porca</text>
+<line x1="74" y1="148" x2="96" y2="148" stroke="#B34D08" stroke-width="1.5" marker-end="url(#rp1)" marker-start="url(#rp2)"/>
+<text x="85" y="155" text-anchor="middle" fill="#B34D08" font-size="11" font-weight="700">d nom.</text>
+<path d="M 155 52 A 32 32 0 0 1 210 52" stroke="#E8891A" stroke-width="3" fill="none" marker-end="url(#rp1)"/>
+<text x="183" y="38" text-anchor="middle" fill="#E8891A" font-size="13" font-weight="800">T = K·d·F</text>
+<text x="183" y="52" text-anchor="middle" fill="#E8891A" font-size="11">torque</text>
+<line x1="270" y1="38" x2="270" y2="130" stroke="#15803D" stroke-width="2" marker-end="url(#rp1)"/>
+<text x="292" y="88" fill="#15803D" font-size="12" font-weight="700">F</text>
+<text x="156" y="88" fill="#7C3AED" font-size="12" font-weight="700">K=fator</text>
+<text x="156" y="101" fill="#7C3AED" font-size="11">atrito</text>
+</svg>
+<div class="dleg"><span style="color:#B34D08">● d = diâm. nominal</span><span style="color:#E8891A">● T = K·d·F (N·m)</span><span style="color:#15803D">● F = carga axial</span><span style="color:#7C3AED">● K: 0.12 lubrif. → 0.22 enferruj.</span></div></div>`;}
+
+function svgCil(){return `<div class="diag"><svg width="400" height="148" viewBox="0 0 400 148" font-family="'Inter',sans-serif">
+<defs>
+<marker id="rh1" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0,0 L3,6 L6,0 Z" fill="#B34D08"/></marker>
+<marker id="rh2" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto"><path d="M0,6 L3,0 L6,6 Z" fill="#B34D08"/></marker>
+<marker id="rh3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+<marker id="rh4" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><path d="M6,0 L0,3 L6,6 Z" fill="#2563EB"/></marker>
+<marker id="rh5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#15803D"/></marker>
+</defs>
+<rect x="38" y="38" width="232" height="75" rx="6" fill="#E2E8F4" stroke="#8899BB" stroke-width="2"/>
+<rect x="155" y="42" width="20" height="67" fill="#B34D08" opacity=".8" rx="2"/>
+<rect x="175" y="62" width="135" height="22" fill="#445566" rx="2"/>
+<rect x="38" y="38" width="14" height="75" fill="#8899BB" rx="3 0 0 3"/>
+<rect x="256" y="38" width="14" height="75" fill="#8899BB" rx="0 3 3 0"/>
+<rect x="52" y="26" width="16" height="14" fill="#E8891A" rx="2"/>
+<text x="60" y="22" text-anchor="middle" fill="#E8891A" font-size="10" font-weight="700">P</text>
+<line x1="28" y1="38" x2="28" y2="113" stroke="#B34D08" stroke-width="1.5" marker-end="url(#rh1)" marker-start="url(#rh2)"/>
+<text x="14" y="79" fill="#B34D08" font-size="11" font-weight="700">Dp</text>
+<line x1="185" y1="138" x2="310" y2="138" stroke="#2563EB" stroke-width="1.5" marker-end="url(#rh3)" marker-start="url(#rh4)"/>
+<text x="247" y="133" text-anchor="middle" fill="#2563EB" font-size="11" font-weight="700">dh (haste)</text>
+<line x1="310" y1="73" x2="375" y2="73" stroke="#15803D" stroke-width="2.5" marker-end="url(#rh5)"/>
+<text x="358" y="63" fill="#15803D" font-size="12" font-weight="700">F</text>
+<text x="38" y="130" fill="#8899BB" font-size="10.5" font-weight="600">F = p × A / 10 (kN)    A = π·Dp²/4 (cm²)</text>
+</svg>
+<div class="dleg"><span style="color:#B34D08">● Dp = diâm. pistão</span><span style="color:#2563EB">● dh = diâm. haste</span><span style="color:#15803D">● F = p × A / 10 (kN)</span><span style="color:#E8891A">● P = porta pressão</span></div></div>`;}
+
+function svgMot(){return `<div class="diag"><svg width="380" height="148" viewBox="0 0 380 148" font-family="'Inter',sans-serif">
+<defs>
+<marker id="rm1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#B34D08"/></marker>
+</defs>
+<rect x="75" y="36" width="175" height="85" rx="8" fill="#E2E8F4" stroke="#8899BB" stroke-width="2"/>
+<rect x="250" y="63" width="88" height="28" fill="#445566" rx="2"/>
+<circle cx="163" cy="79" r="24" fill="none" stroke="#B34D08" stroke-width="2"/>
+<circle cx="163" cy="79" r="14" fill="none" stroke="#E8891A" stroke-width="1.5" stroke-dasharray="3,2"/>
+<line x1="28" y1="56" x2="75" y2="65" stroke="#E8891A" stroke-width="2" marker-end="url(#rm1)"/>
+<line x1="28" y1="79" x2="75" y2="79" stroke="#15803D" stroke-width="2" marker-end="url(#rm1)"/>
+<line x1="28" y1="102" x2="75" y2="93" stroke="#2563EB" stroke-width="2" marker-end="url(#rm1)"/>
+<text x="6" y="59" fill="#E8891A" font-size="11" font-weight="700">L1</text>
+<text x="6" y="82" fill="#15803D" font-size="11" font-weight="700">L2</text>
+<text x="6" y="105" fill="#2563EB" font-size="11" font-weight="700">L3</text>
+<path d="M 278 55 A 20 20 0 0 1 320 55" stroke="#E8891A" stroke-width="2.5" fill="none" marker-end="url(#rm1)"/>
+<text x="299" y="48" text-anchor="middle" fill="#E8891A" font-size="11" font-weight="700">T (N·m)</text>
+<text x="283" y="86" fill="#B34D08" font-size="11" font-weight="700">n (rpm)</text>
+<text x="163" y="82" text-anchor="middle" fill="#1A3F6B" font-size="10" font-weight="700">Rotor</text>
+<text x="80" y="135" fill="#445566" font-size="10.5">I = P / (√3·V·cosφ·η)</text>
+<text x="205" y="65" fill="#7C3AED" font-size="10.5" font-weight="700">2p polos</text>
+<text x="205" y="78" fill="#7C3AED" font-size="10">nₛ=120f/2p</text>
+</svg>
+<div class="dleg"><span style="color:#E8891A">● T = P×9550/n (N·m)</span><span style="color:#B34D08">● I = P/(√3·V·cosφ·η)</span><span style="color:#7C3AED">● nₛ = 120f/2p</span></div></div>`;}
+
+function svgL10(){return `<div class="diag"><svg width="380" height="145" viewBox="0 0 380 145" font-family="'Inter',sans-serif">
+<defs>
+<marker id="rl1" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto"><path d="M0,0 L3,6 L6,0 Z" fill="#B34D08"/></marker>
+<marker id="rl2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+</defs>
+<rect x="25" y="62" width="330" height="18" rx="5" fill="#C0CCE0" stroke="#8899BB" stroke-width="1.5"/>
+<rect x="155" y="27" width="80" height="88" rx="5" fill="#E2E8F4" stroke="#B34D08" stroke-width="2"/>
+<rect x="168" y="38" width="54" height="66" rx="3" fill="#EEF4FB" stroke="#1A3F6B" stroke-width="1.5"/>
+<circle cx="188" cy="50" r="6" fill="#8899BB"/><circle cx="207" cy="50" r="6" fill="#8899BB"/>
+<circle cx="188" cy="95" r="6" fill="#8899BB"/><circle cx="207" cy="95" r="6" fill="#8899BB"/>
+<circle cx="174" cy="72" r="6" fill="#8899BB"/><circle cx="221" cy="72" r="6" fill="#8899BB"/>
+<line x1="195" y1="4" x2="195" y2="25" stroke="#B34D08" stroke-width="3" marker-end="url(#rl1)"/>
+<text x="207" y="16" fill="#B34D08" font-size="12" font-weight="700">Fr (radial)</text>
+<line x1="243" y1="72" x2="305" y2="72" stroke="#2563EB" stroke-width="3" marker-end="url(#rl2)"/>
+<text x="275" y="63" fill="#2563EB" font-size="12" font-weight="700">Fa (axial)</text>
+<text x="28" y="137" fill="#8899BB" font-size="10.5" font-weight="600">C = cap. dinâmica (kN) · P = X·Fr + Y·Fa · L₁₀ = (C/P)ᵖ × 10⁶ rev</text>
+</svg>
+<div class="dleg"><span style="color:#B34D08">● Fr = carga radial</span><span style="color:#2563EB">● Fa = carga axial</span><span style="color:#15803D">● C = cap. dinâmica (catálogo)</span><span style="color:#7C3AED">● P = X·Fr + Y·Fa</span></div></div>`;}
+
+function svgBomba(){return `<div class="diag"><svg width="360" height="142" viewBox="0 0 360 142" font-family="'Inter',sans-serif">
+<defs>
+<marker id="rbo1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#B34D08"/></marker>
+<marker id="rbo2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/></marker>
+</defs>
+<circle cx="180" cy="68" r="52" fill="#E2E8F4" stroke="#8899BB" stroke-width="2"/>
+<circle cx="166" cy="68" r="23" fill="none" stroke="#B34D08" stroke-width="3"/>
+<circle cx="198" cy="68" r="16" fill="none" stroke="#1A3F6B" stroke-width="2.5"/>
+<line x1="18" y1="68" x2="128" y2="68" stroke="#2563EB" stroke-width="3" marker-end="url(#rbo2)"/>
+<text x="73" y="58" fill="#2563EB" font-size="12" font-weight="700">Sucção Q</text>
+<line x1="232" y1="68" x2="342" y2="68" stroke="#B34D08" stroke-width="3" marker-end="url(#rbo1)"/>
+<text x="287" y="58" fill="#B34D08" font-size="12" font-weight="700">Descarga p</text>
+<path d="M 218 28 A 28 28 0 0 1 252 40" stroke="#E8891A" stroke-width="2" fill="none" marker-end="url(#rbo1)"/>
+<text x="240" y="22" fill="#E8891A" font-size="11" font-weight="700">n (rpm)</text>
+<text x="50" y="130" fill="#8899BB" font-size="11" font-weight="600">Q = D × n × η_v / 1000 (L/min)    D = cilindrada (cc/rev)</text>
+</svg>
+<div class="dleg"><span style="color:#2563EB">● Q = vazão (L/min)</span><span style="color:#B34D08">● p = pressão (bar)</span><span style="color:#15803D">● D = cilindrada (cc/rev)</span><span style="color:#E8891A">● n = rotação (rpm)</span></div></div>`;}
+
+// ── NAVIGATION ────────────────────────────────────────────────
+let CP='';
+const PT={dashboard:'Dashboard',oring:'O-Rings AS568 / NBR / Métrico',retentores:'Retentores — Oil Seals',
+  rolamento:'Rolamentos — Decodificador ISO',rolamento_equiv:'Rolamentos — Equivalência',vida_l10:'Vida L10 — ISO 281',
+  filtros:'Filtros Hidráulicos — Cross-Reference',correias:'Correias &amp; Polias',engrenagens:'Engrenagens',
+  torque:'Torque de Parafusos M3–M64',lubrificacao:'Lubrificação Industrial',hidraulica:'Hidráulica Industrial',
+  motor:'Motor Elétrico',conversoes:'Conversões Técnicas'};
+
+function nav(p){
+  if(p===CP)return;CP=p;
+  document.querySelectorAll('.ni').forEach(n=>{
+    n.classList.remove('ac');
+    if(n.getAttribute('onclick')==="nav('"+p+"')")n.classList.add('ac');
+  });
+  document.getElementById('ptitle').textContent=PT[p]||p;
+  const mc=document.getElementById('mc');
+  mc.innerHTML='<div style="padding:60px;text-align:center;color:var(--mu)"><i class="fa fa-circle-notch fa-spin fa-2x"></i></div>';
+  mc.scrollTo({top:0});
+  setTimeout(()=>{
+    const fn=PAGES[p];
+    mc.innerHTML=fn?fn():'<div class="al ai"><i class="fa fa-info-circle"></i> Módulo em desenvolvimento.</div>';
+    initP(p);
+    if(window.innerWidth<=768)cMob();
+  },65);
+}
+function initP(p){
+  if(p==='oring')setTimeout(()=>renderAS568(),110);
+  if(p==='rolamento_equiv')setTimeout(()=>renderEqTab(),100);
+  if(p==='filtros')setTimeout(()=>{renderFilt();renderFiltAll();},100);
+  if(p==='torque')calcTorque();
+  if(p==='conversoes')initConv();
+}
+function togSB(){const s=document.getElementById('sb');s.classList.toggle('col');localStorage.setItem('sbc',s.classList.contains('col')?'1':'0');}
+function oMob(){document.getElementById('sb').classList.add('mob');document.getElementById('ov').classList.add('sh');}
+function cMob(){document.getElementById('sb').classList.remove('mob');document.getElementById('ov').classList.remove('sh');}
+if(localStorage.getItem('sbc')==='1')document.getElementById('sb').classList.add('col');
+document.getElementById('mc').addEventListener('scroll',function(){document.getElementById('scb').classList.toggle('sh',this.scrollTop>200);});
+function toast(m,t='ok'){
+  const el=document.createElement('div');el.className='toast t'+t;
+  const ic={ok:'check-circle',err:'circle-xmark',in:'info-circle'};
+  el.innerHTML='<i class="fa fa-'+(ic[t]||'info-circle')+'"></i>'+m;
+  document.getElementById('toa').appendChild(el);setTimeout(()=>el.remove(),3000);
+}
+function cp(txt){navigator.clipboard.writeText(txt).then(()=>toast('Copiado!')).catch(()=>toast('Erro ao copiar','err'));}
+function sTb(el,id){
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  let s=el.closest('.tabs').nextElementSibling;
+  while(s&&!s.classList.contains('tabs')){if(s.id)s.style.display=(s.id===id)?'':'none';s=s.nextElementSibling;}
+}
+function sCalc(el,id){
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['oc1','oc2','oc3'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display=i===id?'':'none';});
+}
+
+// ── PAGES ─────────────────────────────────────────────────────
+const PAGES={
+dashboard:()=>`
+<div class="hero">
+  <div class="hwv"></div>
+  <div style="position:relative;z-index:1">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">
+      <svg width="50" height="50" viewBox="0 0 100 100"><defs><linearGradient id="hg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E8891A"/><stop offset="100%" stop-color="#B34D08"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#hg)"/><line x1="23" y1="76" x2="23" y2="24" stroke="white" stroke-width="10" stroke-linecap="round"/><line x1="77" y1="24" x2="77" y2="76" stroke="white" stroke-width="10" stroke-linecap="round"/><line x1="23" y1="24" x2="77" y2="76" stroke="rgba(255,255,255,.82)" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="50" r="6" fill="#FCD34D"/></svg>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:23px;font-weight:900;color:#fff;line-height:1.1">Manutenção<span style="color:#E8891A">PRO</span> <span style="font-size:14px;color:rgba(255,255,255,.35);font-family:'Inter',sans-serif;font-weight:400">v2</span></div>
+        <div style="font-size:11px;color:rgba(255,255,255,.38);margin-top:4px;letter-spacing:.8px;text-transform:uppercase">Nexo Consultoria · Manutenção Industrial</div>
+      </div>
+    </div>
+    <div style="height:1px;background:rgba(255,255,255,.08);margin-bottom:12px"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px">
+      ${[['325+','O-Rings AS568','#E8891A'],['75+','Filtros Cross-Ref','#86EFAC'],['400+','Rolamentos ISO','#E8C96A'],['12','Conversões','#93C5FD'],['20+','Torques M3–M64','#C4B5FD']].map(([v,l,c])=>
+        '<div style="text-align:center;flex:1;min-width:55px"><div style="font-size:22px;font-weight:800;color:'+c+';font-family:\'JetBrains Mono\',monospace">'+v+'</div><div style="font-size:10px;color:rgba(255,255,255,.32);text-transform:uppercase;margin-top:1px;letter-spacing:.5px">'+l+'</div></div>'
+      ).join('<div style="width:1px;background:rgba(255,255,255,.07)"></div>')}
+    </div>
+  </div>
+</div>
+<div class="mg">
+  ${[
+    ['oring','fa-circle-dot','rgba(179,77,8,.1)','var(--eb)','O-Rings','AS568, NBR, métrico. Calc. ID/OD/CS + diagrama.','AS568','NBR'],
+    ['retentores','fa-ring','rgba(179,77,8,.1)','var(--eb)','Retentores','Oil seals NBR/DIN, vel. periférica e limites.','DIN 3760','FKM'],
+    ['rolamento','fa-gear','rgba(201,162,39,.1)','var(--go)','Rolamentos Decoder','Código ISO → tipo, d×D×B, sufixos.','ISO 15','SKF'],
+    ['rolamento_equiv','fa-right-left','rgba(201,162,39,.1)','var(--go)','Equivalência Marcas','SKF ↔ FAG ↔ NSK ↔ NTN ↔ INA ↔ TIMKEN.','SKF','TIMKEN'],
+    ['vida_l10','fa-clock-rotate-left','rgba(21,128,61,.1)','var(--gr)','Vida L10 — ISO 281','L10h por C, P, n e confiabilidade.','ISO 281','L10h'],
+    ['filtros','fa-filter','rgba(14,110,130,.1)','var(--te)','Filtros Hidráulicos','HYDAC, Parker Racor, Donaldson, Pall, Rexroth.','HYDAC','Racor'],
+    ['correias','fa-rotate','rgba(124,58,237,.1)','var(--vi)','Correias &amp; Polias','i, RPM, comprimento, distância centros.','Correia V','SPZ'],
+    ['engrenagens','fa-cog','rgba(124,58,237,.1)','var(--vi)','Engrenagens','Dp, Da, Df, passo, relação, dist. centros.','Módulo','ISO 54'],
+    ['torque','fa-wrench','rgba(185,28,28,.1)','var(--rd)','Torque Parafusos','M3–M64, classes 4.6–12.9, fator K.','DIN 931','12.9'],
+    ['lubrificacao','fa-oil-can','rgba(179,77,8,.1)','var(--eb)','Lubrificação','Qtde. graxa, intervalo relubrif., ISO VG.','Graxa','ISO VG'],
+    ['hidraulica','fa-droplet','rgba(37,99,235,.1)','var(--nb)','Hidráulica','Bomba, cilindro, potência, vel. pistão.','Bomba','bar'],
+    ['motor','fa-bolt','rgba(201,162,39,.1)','var(--go)','Motor Elétrico','Corrente, torque, RPM síncrona, polos.','WEG','kW/CV'],
+    ['conversoes','fa-calculator','rgba(14,110,130,.1)','var(--te)','Conversões','12 grupos: pressão, temp., visc., potência…','bar/psi','°C/°F'],
+  ].map(([p,ic,bg,c,t,d,t1,t2])=>'<div class="mc2" onclick="nav(\''+p+'\')"><div class="mc2i" style="background:'+bg+';color:'+c+'"><i class="fa '+ic+'"></i></div><div class="mc2t">'+t+'</div><div class="mc2d">'+d+'</div><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="bg2 bn">'+t1+'</span><span class="bg2 bn">'+t2+'</span></div></div>').join('')}
+</div>`,
+
+oring:()=>`
+<div class="sh2"><h2><i class="fa fa-circle-dot"></i> O-Rings</h2></div>
+${svgOR()}
+<div class="tabs">
+  <div class="tab active" onclick="sTb(this,'as568p')">AS568 (Dash #)</div>
+  <div class="tab" onclick="sTb(this,'metricop')">Métrico / NBR</div>
+  <div class="tab" onclick="sTb(this,'calcp')">Calculadora</div>
+  <div class="tab" onclick="sTb(this,'mtp')">Materiais</div>
+</div>
+<div id="as568p">
+  <div class="g2">
+    <div class="cd ce">
+      <div class="ctt"><i class="fa fa-magnifying-glass"></i> Busca AS568</div>
+      <div class="fg"><label>Dash # ou dimensão (mm)</label><input type="text" id="or_q" placeholder="ex: -110 / 25.07 / 3.53" oninput="searchOR(this.value)"></div>
+      <div id="or_res"></div>
+    </div>
+    <div class="cd cg">
+      <div class="ctt"><i class="fa fa-circle-info"></i> Séries AS568</div>
+      <div class="tw"><table><thead><tr><th>Série</th><th>CS (mm)</th><th>Range</th></tr></thead><tbody>
+        <tr><td>000</td><td class="mn">1.78</td><td class="mn">001–030</td></tr>
+        <tr><td>100</td><td class="mn">2.62</td><td class="mn">101–130</td></tr>
+        <tr><td>200</td><td class="mn">3.53</td><td class="mn">201–225</td></tr>
+        <tr><td>300</td><td class="mn">5.33</td><td class="mn">301–320</td></tr>
+      </tbody></table></div>
+      <div class="al ai" style="margin-top:10px;font-size:13px"><i class="fa fa-info-circle"></i><div>Compressão estática: <b>15–25%</b> · dinâmica: <b>10–20%</b><br>Acima de 100 bar: back-up rings obrigatório</div></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ctt"><i class="fa fa-table"></i> Tabela Completa</div>
+    <div class="fr c4" style="margin-bottom:14px">
+      <div class="fg" style="margin-bottom:0"><label>Dash de</label><input type="number" id="asf" value="1" oninput="renderAS568()"></div>
+      <div class="fg" style="margin-bottom:0"><label>até</label><input type="number" id="ast" value="150" oninput="renderAS568()"></div>
+      <div class="fg" style="margin-bottom:0"><label>CS (mm)</label><input type="number" id="ascs" placeholder="qualquer" step="0.01" oninput="renderAS568()"></div>
+      <div class="fg" style="margin-bottom:0"><label>ID (mm) ±1</label><input type="number" id="asid" placeholder="qualquer" step="0.1" oninput="renderAS568()"></div>
+    </div>
+    <div id="as568w"></div>
+  </div>
+</div>
+<div id="metricop" style="display:none">
+  <div class="g2">
+    <div class="cd ce">
+      <div class="ctt"><i class="fa fa-ruler"></i> Busca Métrica / NBR 6527</div>
+      <div class="fr c2">
+        <div class="fg"><label>ID (mm)</label><input type="number" id="mid" placeholder="25" step="0.5" oninput="searchMet()"></div>
+        <div class="fg"><label>CS (mm)</label><input type="number" id="mcs" placeholder="3.53" step="0.01" oninput="searchMet()"></div>
+      </div>
+      <div class="fg"><label>Tolerância</label>
+        <select id="mtol" onchange="searchMet()"><option value="0.3">±0.3 mm</option><option value="0.5" selected>±0.5 mm</option><option value="1.0">±1.0 mm</option><option value="2.0">±2.0 mm</option></select>
+      </div>
+      <div id="met_res"></div>
+    </div>
+    <div class="cd cg">
+      <div class="ctt"><i class="fa fa-list"></i> Seções ISO 3601</div>
+      <div class="tw"><table><thead><tr><th>CS (mm)</th><th>Aplicação típica</th></tr></thead><tbody>
+        ${[[1.6,'Sensores, instrumentos'],[2.0,'Pneumático leve'],[2.5,'Hidráulica até 70 bar'],[3.0,'Hidráulica geral'],[3.55,'Industrial padrão'],[4.0,'Cilindros, válvulas'],[5.0,'Flanges industriais'],[5.33,'AS568 série 300'],[6.0,'Tubulações'],[7.0,'Grande porte, estático']].map(([cs,a])=>'<tr><td class="mn bd">'+cs+'</td><td>'+a+'</td></tr>').join('')}
+      </tbody></table></div>
+    </div>
+  </div>
+</div>
+<div id="calcp" style="display:none">
+  <div class="g2">
+    <div class="cd ce">
+      <div class="ctt"><i class="fa fa-calculator"></i> Calculadora de Dimensões</div>
+      <div class="tabs" style="margin-bottom:14px">
+        <div class="tab active" onclick="sCalc(this,'oc1')">ID + CS → OD</div>
+        <div class="tab" onclick="sCalc(this,'oc2')">OD + CS → ID</div>
+        <div class="tab" onclick="sCalc(this,'oc3')">ID + OD → CS</div>
+      </div>
+      <div id="oc1">
+        <div class="fr c2">
+          <div class="fg"><label>ID (mm)</label><input type="number" id="c1id" placeholder="25.07" step="0.01" oninput="calcOR1()"></div>
+          <div class="fg"><label>CS (mm)</label><input type="number" id="c1cs" placeholder="3.53" step="0.01" oninput="calcOR1()"></div>
+        </div>
+      </div>
+      <div id="oc2" style="display:none">
+        <div class="fr c2">
+          <div class="fg"><label>OD (mm)</label><input type="number" id="c2od" placeholder="32.13" step="0.01" oninput="calcOR2()"></div>
+          <div class="fg"><label>CS (mm)</label><input type="number" id="c2cs" placeholder="3.53" step="0.01" oninput="calcOR2()"></div>
+        </div>
+      </div>
+      <div id="oc3" style="display:none">
+        <div class="fr c2">
+          <div class="fg"><label>ID (mm)</label><input type="number" id="c3id" placeholder="25.07" step="0.01" oninput="calcOR3()"></div>
+          <div class="fg"><label>OD (mm)</label><input type="number" id="c3od" placeholder="32.13" step="0.01" oninput="calcOR3()"></div>
+        </div>
+      </div>
+      <div id="or_calc"></div>
+    </div>
+    <div class="cd cn">
+      <div class="ctt"><i class="fa fa-compress"></i> Compressão &amp; Canal</div>
+      <div class="fr c2">
+        <div class="fg"><label>CS original (mm)</label><input type="number" id="cpcs" placeholder="3.53" step="0.01" oninput="calcComp()"></div>
+        <div class="fg"><label>Prof. canal (mm)</label><input type="number" id="cpg" placeholder="2.90" step="0.01" oninput="calcComp()"></div>
+      </div>
+      <div id="comp_res"></div>
+      <div class="hr"></div>
+      <div style="font-size:13px;line-height:2.1;color:var(--t2)"><b>Temperatura por material:</b><br>NBR → −40 a +120°C · EPDM → −45 a +150°C<br>FKM/Viton → −20 a +200°C · Silicone → −60 a +180°C<br>PTFE → −200 a +260°C · HNBR → −40 a +150°C</div>
+    </div>
+  </div>
+</div>
+<div id="mtp" style="display:none">
+  <div class="cd">
+    <div class="ctt"><i class="fa fa-flask"></i> Guia de Materiais</div>
+    <div class="tw"><table><thead><tr><th>Material</th><th>Sigla</th><th>Temperatura</th><th>Óleo hid.</th><th>Água</th><th>Gasolina</th><th>Ozônio</th><th>Dureza</th></tr></thead><tbody>
+      ${[['Nitrilo/Buna-N','NBR','-40/+120°C','✔','✔','✔','✘','70 ShA'],['EPDM','EPDM','-45/+150°C','✘','✔','✘','✔','70 ShA'],['Fluoroelastômero','FKM','-20/+200°C','✔','✔','✔','✔','75 ShA'],['Silicone','VMQ','-60/+180°C','~','✔','~','✔','70 ShA'],['PTFE/Teflon','PTFE','-200/+260°C','✔','✔','✔','✔','55 ShD'],['Neoprene','CR','-40/+120°C','~','✔','~','✔','70 ShA'],['HNBR','HNBR','-40/+150°C','✔','✔','✔','✔','70 ShA']].map(([n,s,t,o,w,g,oz,h])=>'<tr><td class="bd">'+n+'</td><td class="mn">'+s+'</td><td class="mn">'+t+'</td><td class="'+(o==='✔'?'ok':o==='~'?'wn':'cr')+'">'+o+'</td><td class="'+(w==='✔'?'ok':w==='~'?'wn':'cr')+'">'+w+'</td><td class="'+(g==='✔'?'ok':g==='~'?'wn':'cr')+'">'+g+'</td><td class="'+(oz==='✔'?'ok':oz==='~'?'wn':'cr')+'">'+oz+'</td><td>'+h+'</td></tr>').join('')}
+    </tbody></table></div>
+  </div>
+</div>`,
+
+retentores:()=>`
+<div class="sh2"><h2><i class="fa fa-ring"></i> Retentores — Oil Seals</h2></div>
+${svgRet()}
+<div class="g2">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-calculator"></i> Velocidade Periférica</div>
+    <div class="fr c2">
+      <div class="fg"><label>RPM</label><input type="number" id="rrpm" placeholder="1450" oninput="calcRetVel()"></div>
+      <div class="fg"><label>Ø eixo d (mm)</label><input type="number" id="rrd" placeholder="40" oninput="calcRetVel()"></div>
+    </div>
+    <div id="ret_vel"></div>
+    <div class="hr"></div>
+    <div class="ctt" style="margin-bottom:10px"><i class="fa fa-table"></i> Limites por Material</div>
+    <div class="tw"><table><thead><tr><th>Material</th><th>Vel. máx.</th><th>Temperatura</th></tr></thead><tbody>
+      <tr><td>NBR (padrão)</td><td class="mn bd">&lt;6 m/s</td><td class="mn">-40 / +120°C</td></tr>
+      <tr><td>FKM (Viton)</td><td class="mn bd">&lt;15 m/s</td><td class="mn">-20 / +200°C</td></tr>
+      <tr><td>PTFE</td><td class="mn bd">&lt;30 m/s</td><td class="mn">-60 / +260°C</td></tr>
+      <tr><td>Silicone</td><td class="mn bd">&lt;6 m/s</td><td class="mn">-60 / +180°C</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="cd">
+    <div class="ctt"><i class="fa fa-book-open"></i> Tabela NBR / DIN 3760</div>
+    <div class="tw"><table><thead><tr><th>d (mm)</th><th>D (mm)</th><th>B (mm)</th><th>Norma</th></tr></thead><tbody>
+      ${[[10,22,7],[12,24,7],[15,30,7],[17,30,7],[20,35,7],[20,40,7],[25,40,7],[25,42,7],[25,47,7],[30,45,7],[30,52,8],[35,52,8],[35,55,8],[38,55,8],[40,55,8],[40,62,10],[45,62,8],[45,65,10],[50,68,10],[50,70,10],[55,75,10],[60,80,10],[65,85,10],[70,90,10],[75,95,10],[80,100,10],[85,105,12],[90,110,12],[100,125,12],[110,140,13],[120,150,13],[130,160,14],[140,170,15],[150,180,15],[160,190,15]].map(([d,D,B])=>'<tr><td class="mn bd">'+d+'</td><td class="mn">'+D+'</td><td class="mn">'+B+'</td><td class="mn">DIN 3760 A</td></tr>').join('')}
+    </tbody></table></div>
+  </div>
+</div>`,
+
+rolamento:()=>`
+<div class="sh2"><h2><i class="fa fa-gear"></i> Rolamentos — Decodificador</h2></div>
+${svgRol()}
+<div class="g2">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-magnifying-glass"></i> Decodificador ISO</div>
+    <div class="fg"><label>Código do Rolamento</label>
+      <input type="text" id="bc" placeholder="ex: 6205, 22208E, NU207, 32206" oninput="decodeBear(this.value.toUpperCase())" style="text-transform:uppercase;font-family:var(--fm);font-size:16px">
+    </div>
+    <div id="bear_res"></div>
+  </div>
+  <div class="cd cg">
+    <div class="ctt"><i class="fa fa-book"></i> Guia ISO</div>
+    <div style="font-size:13.5px;line-height:2.1;color:var(--t2)">
+      <b>Tipo:</b>&nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">6</code> Esferas &nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">7</code> Angular &nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">22/23</code> Autocomp.<br>
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">NU/NJ</code> Cil. &nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">30/32</code> Cônicos &nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">51/52</code> Axial<br><br>
+      <b>Furo:</b> 00→10mm · 01→12 · 02→15 · 03→17 · 04→20 · ≥05→n×5mm<br><br>
+      <b>Sufixos:</b>&nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">2Z</code> blindado &nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">2RS</code> vedado<br>
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">C3</code> folga 3 &nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">E</code> reforçado &nbsp;
+      <code style="background:var(--g100);padding:1px 6px;border-radius:5px">P5</code> ABEC-5
+    </div>
+  </div>
+</div>
+<div class="cd">
+  <div class="ctt"><i class="fa fa-ruler-combined"></i> Busca por Dimensão</div>
+  <div class="fr c4">
+    <div class="fg"><label>d (mm)</label><input type="number" id="bsd" placeholder="30" oninput="searchBDim()"></div>
+    <div class="fg"><label>D (mm)</label><input type="number" id="bsD" placeholder="62" oninput="searchBDim()"></div>
+    <div class="fg"><label>B (mm)</label><input type="number" id="bsB" placeholder="16" oninput="searchBDim()"></div>
+    <div class="fg"><label>Série</label><select id="bss" onchange="searchBDim()"><option value="">Todas</option><option>60xx</option><option>62xx</option><option>63xx</option><option>22xx</option><option>30xx</option><option>32xx</option><option>51xx</option><option>NUxxx</option></select></div>
+  </div>
+  <div id="bdim_res"></div>
+</div>`,
+
+rolamento_equiv:()=>`
+<div class="sh2"><h2><i class="fa fa-right-left"></i> Equivalência de Rolamentos</h2></div>
+<div class="cd ce">
+  <div class="ctt"><i class="fa fa-magnifying-glass"></i> Cross-Reference</div>
+  <div class="fg"><label>Código ISO / Marca</label>
+    <input type="text" id="eqc" placeholder="ex: 6206, 22208, NU207" oninput="showEquiv(this.value.toUpperCase())" style="text-transform:uppercase;font-family:var(--fm);font-size:16px">
+  </div>
+  <div id="eq_res"></div>
+</div>
+<div class="al ag"><i class="fa fa-triangle-exclamation"></i> Verifique sempre d×D×B antes de substituir. Mantenha sufixos (2Z, 2RS, C3, P5) na equivalência.</div>
+<div class="cd">
+  <div class="ctt"><i class="fa fa-table"></i> Tabela Geral de Equivalências</div>
+  <div class="fg"><label>Filtrar tabela</label><input type="text" id="eqf" placeholder="código…" oninput="filterEQ(this.value)"></div>
+  <div id="eq_tab"></div>
+</div>`,
+
+vida_l10:()=>`
+<div class="sh2"><h2><i class="fa fa-clock-rotate-left"></i> Vida L10 — ISO 281</h2></div>
+${svgL10()}
+<div class="g2">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-calculator"></i> Calculadora L10</div>
+    <div class="fr c2">
+      <div class="fg"><label>C — Carga dinâmica (kN)</label><input type="number" id="lC" placeholder="19.5" step="0.1" oninput="calcL10()"></div>
+      <div class="fg"><label>P — Carga equiv. (kN)</label><input type="number" id="lP" placeholder="3.2" step="0.1" oninput="calcL10()"></div>
+    </div>
+    <div class="fr c2">
+      <div class="fg"><label>n — Rotação (rpm)</label><input type="number" id="ln" placeholder="1450" oninput="calcL10()"></div>
+      <div class="fg"><label>Tipo de rolamento</label>
+        <select id="lt" onchange="calcL10()"><option value="3">Esferas (p=3)</option><option value="3.333">Rolos (p=10/3)</option></select>
+      </div>
+    </div>
+    <div class="fg"><label>Confiabilidade</label>
+      <select id="la" onchange="calcL10()">
+        <option value="1.00">90% — L10 (a₁=1.00)</option>
+        <option value="0.62">95% — L5  (a₁=0.62)</option>
+        <option value="0.44">97% — L3  (a₁=0.44)</option>
+        <option value="0.21">99% — L1  (a₁=0.21)</option>
+      </select>
+    </div>
+    <button class="btn be2 blg" style="width:100%;margin-bottom:14px" onclick="calcL10()"><i class="fa fa-play"></i> Calcular Vida L10</button>
+    <div id="l10_res"></div>
+  </div>
+  <div class="cd cg">
+    <div class="ctt"><i class="fa fa-book"></i> Fórmula ISO 281</div>
+    <div class="rb">
+<span class="rg">L₁₀ = (C/P)ᵖ  [×10⁶ rev]</span>
+<span class="rg">L₁₀h = L₁₀×10⁶/(60×n)</span>
+<span class="rm">C = cap. dinâmica (kN)</span>
+<span class="rm">P = carga equiv. (kN)</span>
+<span class="rm">p = 3 (esferas) | 10/3 (rolos)</span>
+<span class="rg">P = X·Fr + Y·Fa</span>
+    </div>
+    <div class="tw" style="margin-top:14px"><table><thead><tr><th>Aplicação</th><th>L₁₀h mín.</th></tr></thead><tbody>
+      <tr><td>Motores domésticos</td><td class="mn">1.000–5.000h</td></tr>
+      <tr><td>Motores industriais</td><td class="mn">20.000–30.000h</td></tr>
+      <tr><td>Redutores industriais</td><td class="mn">30.000–50.000h</td></tr>
+      <tr><td>Compressores 24h/dia</td><td class="mn">40.000–60.000h</td></tr>
+      <tr><td>Máquinas pesadas cont.</td><td class="mn">&gt;50.000h</td></tr>
+    </tbody></table></div>
+  </div>
+</div>`,
+
+filtros:()=>`
+<div class="sh2"><h2><i class="fa fa-filter"></i> Filtros Hidráulicos</h2></div>
+<div class="cd ce">
+  <div class="ctt"><i class="fa fa-magnifying-glass"></i> Busca em todos os campos</div>
+  <div class="fr c3">
+    <div class="fg"><label>Código (qualquer marca)</label><input type="text" id="fq" placeholder="ex: 0160D010, Racor, P163903…" oninput="renderFilt()"></div>
+    <div class="fg"><label>Micronagem</label>
+      <select id="fmic" onchange="renderFilt()"><option value="">Todas</option><option value="3">3 µm</option><option value="5">5 µm</option><option value="6">6 µm</option><option value="10">10 µm</option><option value="20">20 µm</option><option value="25">25 µm</option><option value="30">30 µm</option><option value="40">40 µm</option><option value="100">100 µm</option></select>
+    </div>
+    <div class="fg"><label>Tipo</label>
+      <select id="ftipo" onchange="renderFilt()"><option value="">Todos</option><option value="retorno">Retorno</option><option value="alta-pressao">Alta Pressão</option><option value="combustivel">Combustível/Racor</option><option value="succao">Sucção</option></select>
+    </div>
+  </div>
+  <div id="fres"></div>
+</div>
+<div class="g2">
+  <div class="cd cg">
+    <div class="ctt"><i class="fa fa-calculator"></i> Beta Ratio (β)</div>
+    <div class="fg"><label>β valor</label><input type="number" id="bval" placeholder="200" oninput="calcBeta()"></div>
+    <div id="bres"></div>
+    <div class="tw" style="margin-top:12px"><table><thead><tr><th>β ratio</th><th>Eficiência</th><th>Uso</th></tr></thead><tbody>
+      <tr><td class="mn">β₃ ≥ 200</td><td class="ok">99.5%</td><td>Servo válvulas</td></tr>
+      <tr><td class="mn">β₅ ≥ 200</td><td class="ok">99.5%</td><td>Válvulas proporcionais</td></tr>
+      <tr><td class="mn">β₁₀ ≥ 200</td><td class="ok">99.5%</td><td>Bombas de palheta</td></tr>
+      <tr><td class="mn">β₁₀ ≥ 75</td><td class="wn">98.7%</td><td>Bombas engrenagem</td></tr>
+      <tr><td class="mn">β₂₅ ≥ 75</td><td class="wn">98.7%</td><td>Cilindros hidráulicos</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="cd ct2">
+    <div class="ctt"><i class="fa fa-list-check"></i> Filtração por Componente</div>
+    <div class="tw"><table><thead><tr><th>Componente</th><th>µm rec.</th></tr></thead><tbody>
+      <tr><td>Servo válvulas</td><td class="mn bd">3 µm</td></tr>
+      <tr><td>Válvulas proporcionais</td><td class="mn bd">5–10 µm</td></tr>
+      <tr><td>Bombas de palheta</td><td class="mn bd">10 µm</td></tr>
+      <tr><td>Bombas de pistão</td><td class="mn bd">10–25 µm</td></tr>
+      <tr><td>Bombas engrenagem</td><td class="mn bd">25 µm</td></tr>
+      <tr><td>Motores hidráulicos</td><td class="mn bd">10–25 µm</td></tr>
+      <tr><td>Cilindros hidráulicos</td><td class="mn bd">25 µm</td></tr>
+      <tr><td>Filtros combustível</td><td class="mn bd">10–30 µm</td></tr>
+      <tr><td>Filtros sucção</td><td class="mn bd">100–150 µm</td></tr>
+    </tbody></table></div>
+  </div>
+</div>
+<div class="cd">
+  <div class="ctt"><i class="fa fa-table"></i> Tabela Completa (${FILTROS.length} itens)</div>
+  <div id="ftall"></div>
+</div>`,
+
+correias:()=>`
+<div class="sh2"><h2><i class="fa fa-rotate"></i> Correias &amp; Polias</h2></div>
+${svgCor()}
+<div class="tabs">
+  <div class="tab active" onclick="sTb(this,'cor1')">Relação &amp; RPM</div>
+  <div class="tab" onclick="sTb(this,'cor2')">Comprimento</div>
+  <div class="tab" onclick="sTb(this,'cor3')">Tensão &amp; Força</div>
+  <div class="tab" onclick="sTb(this,'cor4')">Perfis em V</div>
+</div>
+<div id="cor1">
+  <div class="g2">
+    <div class="cd ce">
+      <div class="ctt"><i class="fa fa-calculator"></i> Relação de Transmissão</div>
+      <div class="fr c2">
+        <div class="fg"><label>D₁ polia motora (mm)</label><input type="number" id="cd1" placeholder="100" oninput="calcCor()"></div>
+        <div class="fg"><label>D₂ polia movida (mm)</label><input type="number" id="cd2" placeholder="250" oninput="calcCor()"></div>
+      </div>
+      <div class="fr c2">
+        <div class="fg"><label>n₁ RPM entrada</label><input type="number" id="cn1" placeholder="1450" oninput="calcCor()"></div>
+        <div class="fg"><label>Deslizamento (%)</label><input type="number" id="csl" value="2" oninput="calcCor()"></div>
+      </div>
+      <div class="fg"><label>Potência kW (opcional)</label><input type="number" id="ckw" placeholder="7.5" oninput="calcCor()"></div>
+      <div id="cor_res"></div>
+    </div>
+    <div class="cd cg">
+      <div class="ctt"><i class="fa fa-book"></i> Fórmulas</div>
+      <div class="rb" style="font-size:12.5px">
+<span class="rg">i = D₂/D₁ = n₁/n₂</span>
+<span class="rg">n₂ = n₁×D₁/D₂×(1-s)</span>
+<span class="rm">s = deslizamento (1–3%)</span>
+<span class="rg">v = π×D₁×n₁/60000 (m/s)</span>
+<span class="rm">v_max correia V = 25 m/s</span>
+<span class="rm">i_max correia V = 7:1</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="cor2" style="display:none">
+  <div class="g2">
+    <div class="cd ce">
+      <div class="ctt"><i class="fa fa-ruler"></i> Comprimento da Correia</div>
+      <div class="fr c2">
+        <div class="fg"><label>D₁ menor (mm)</label><input type="number" id="cld1" placeholder="100" oninput="calcCorLen()"></div>
+        <div class="fg"><label>D₂ maior (mm)</label><input type="number" id="cld2" placeholder="250" oninput="calcCorLen()"></div>
+      </div>
+      <div class="fg"><label>C — dist. centros (mm)</label><input type="number" id="clC" placeholder="500" oninput="calcCorLen()"></div>
+      <div id="corlen_res"></div>
+    </div>
+    <div class="cd cg">
+      <div class="ctt"><i class="fa fa-arrows-left-right"></i> Distância entre Centros</div>
+      <div class="fr c2">
+        <div class="fg"><label>D₁ (mm)</label><input type="number" id="ccd1" placeholder="100" oninput="calcCentros()"></div>
+        <div class="fg"><label>D₂ (mm)</label><input type="number" id="ccd2" placeholder="250" oninput="calcCentros()"></div>
+      </div>
+      <div class="fg"><label>L — comprimento correia (mm)</label><input type="number" id="ccL" placeholder="1250" oninput="calcCentros()"></div>
+      <div id="centros_res"></div>
+    </div>
+  </div>
+</div>
+<div id="cor3" style="display:none">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-calculator"></i> Tensão &amp; Força no Eixo</div>
+    <div class="fr c4">
+      <div class="fg"><label>Potência (kW)</label><input type="number" id="tp" placeholder="7.5" oninput="calcTen()"></div>
+      <div class="fg"><label>n₁ (rpm)</label><input type="number" id="tn" placeholder="1450" oninput="calcTen()"></div>
+      <div class="fg"><label>Ø polia menor (mm)</label><input type="number" id="td2" placeholder="100" oninput="calcTen()"></div>
+      <div class="fg"><label>Nº correias</label><input type="number" id="tnc" value="1" oninput="calcTen()"></div>
+    </div>
+    <div id="ten_res"></div>
+  </div>
+</div>
+<div id="cor4" style="display:none">
+  <div class="cd">
+    <div class="ctt"><i class="fa fa-table"></i> Perfis de Correia em V</div>
+    <div class="tw"><table><thead><tr><th>Perfil</th><th>Larg.</th><th>Alt.</th><th>Ângulo</th><th>Potência típica</th><th>Vel. máx.</th></tr></thead><tbody>
+      ${[['Z/10',10,6,'40°','<3 kW','25 m/s'],['A/13',13,8,'40°','0.4–4 kW','25 m/s'],['B/17',17,11,'40°','1.5–14 kW','25 m/s'],['C/22',22,14,'40°','7–55 kW','25 m/s'],['D/32',32,19,'40°','37–150 kW','25 m/s'],['SPZ',9.7,8,'38°','<4 kW','42 m/s'],['SPA',12.7,10,'38°','1–11 kW','42 m/s'],['SPB',16.3,13,'38°','4–37 kW','42 m/s'],['SPC',22,18,'38°','15–110 kW','42 m/s'],['3V',9.5,8,'38°','<7.5 kW','36 m/s'],['5V',15.9,14,'38°','3–75 kW','36 m/s'],['8V',25.4,23,'38°','30–350 kW','36 m/s']].map(([p,l,h,a,pw,v])=>'<tr><td class="mn bd">'+p+'</td><td class="mn">'+l+'</td><td class="mn">'+h+'</td><td class="mn">'+a+'</td><td>'+pw+'</td><td class="mn">'+v+'</td></tr>').join('')}
+    </tbody></table></div>
+  </div>
+</div>`,
+
+engrenagens:()=>`
+<div class="sh2"><h2><i class="fa fa-cog"></i> Engrenagens</h2></div>
+${svgEng()}
+<div class="g2">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-calculator"></i> Calculadora</div>
+    <div class="fr c2">
+      <div class="fg"><label>Módulo m</label><input type="number" id="em" placeholder="2" step="0.5" oninput="calcEng()"></div>
+      <div class="fg"><label>Z₁ dentes motriz</label><input type="number" id="ez1" placeholder="20" oninput="calcEng()"></div>
+    </div>
+    <div class="fr c2">
+      <div class="fg"><label>Z₂ dentes movida</label><input type="number" id="ez2" placeholder="40" oninput="calcEng()"></div>
+      <div class="fg"><label>n₁ RPM entrada</label><input type="number" id="en1" placeholder="1450" oninput="calcEng()"></div>
+    </div>
+    <div id="eng_res"></div>
+  </div>
+  <div class="cd cg">
+    <div class="ctt"><i class="fa fa-list"></i> Módulos ISO 54</div>
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px">
+      ${[0.5,0.6,0.8,1,1.25,1.5,2,2.5,3,4,5,6,8,10,12,16,20,25,32,40,50].map(m=>'<span class="bg2 bn" style="cursor:pointer" onclick="document.getElementById(\'em\').value='+m+';calcEng()">'+m+'</span>').join('')}
+    </div>
+    <div class="rb" style="font-size:12.5px">
+<span class="rg">Dp = m × Z</span>
+<span class="rg">Da = Dp + 2m</span>     <span class="rm">(cabeça)</span>
+<span class="rg">Df = Dp − 2.5m</span>  <span class="rm">(pé)</span>
+<span class="rg">p  = π × m</span>       <span class="rm">(passo)</span>
+<span class="rg">h  = 2.25 × m</span>    <span class="rm">(altura dente)</span>
+<span class="rg">C  = m(Z₁+Z₂)/2</span> <span class="rm">(dist. centros)</span>
+    </div>
+  </div>
+</div>`,
+
+torque:()=>`
+<div class="sh2"><h2><i class="fa fa-wrench"></i> Torque de Parafusos</h2></div>
+${svgPar()}
+<div class="g2">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-calculator"></i> Calculadora T = K·d·F</div>
+    <div class="fr c2">
+      <div class="fg"><label>Diâmetro</label>
+        <select id="td" onchange="calcTorque()">${Object.keys(TORQUE).map(d=>'<option value="'+d+'"'+(d==='M12'?' selected':'')+'">'+d+'</option>').join('')}</select>
+      </div>
+      <div class="fg"><label>Classe de resistência</label>
+        <select id="tc" onchange="calcTorque()">
+          <option>4.6</option><option>6.8</option><option value="8.8" selected>8.8</option><option>10.9</option><option>12.9</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>K — Fator de atrito</label>
+      <select id="tk" onchange="calcTorque()">
+        <option value="0.12">K=0.12 — Lubrificado MoS₂/graxas esp.</option>
+        <option value="0.15">K=0.15 — Lubrificado óleo mineral</option>
+        <option value="0.17" selected>K=0.17 — Seco galvanizado</option>
+        <option value="0.20">K=0.20 — Aço seco sem tratamento</option>
+        <option value="0.22">K=0.22 — Aço oxidado/enferrujado</option>
+      </select>
+    </div>
+    <div id="trq_res"></div>
+  </div>
+  <div class="cd cg">
+    <div class="ctt"><i class="fa fa-table"></i> Referência Rápida (K=0.17)</div>
+    <div class="tw"><table><thead><tr><th>Rosca</th><th>4.6</th><th>8.8</th><th>10.9</th><th>12.9</th></tr></thead><tbody>
+      ${['M6','M8','M10','M12','M16','M20','M24','M30'].map(d=>{const t=TORQUE[d];return'<tr><td class="mn bd">'+d+'</td><td class="mn">'+t['4.6']+'</td><td class="mn bd" style="color:var(--ea)">'+t['8.8']+'</td><td class="mn">'+t['10.9']+'</td><td class="mn">'+t['12.9']+'</td></tr>';}).join('')}
+    </tbody></table></div>
+    <div style="font-size:11.5px;color:var(--mu);margin-top:6px">Valores em N·m</div>
+  </div>
+</div>
+<div class="cd">
+  <div class="ctt"><i class="fa fa-table"></i> Tabela Completa M3–M64</div>
+  <div class="tw"><table><thead><tr><th>Rosca</th><th>4.6</th><th>6.8</th><th>8.8</th><th>10.9</th><th>12.9</th></tr></thead><tbody>
+    ${Object.entries(TORQUE).map(([d,t])=>'<tr><td class="mn bd">'+d+'</td><td class="mn">'+t['4.6']+'</td><td class="mn">'+t['6.8']+'</td><td class="mn bd" style="color:var(--ea)">'+t['8.8']+'</td><td class="mn">'+t['10.9']+'</td><td class="mn">'+t['12.9']+'</td></tr>').join('')}
+  </tbody></table></div>
+</div>`,
+
+lubrificacao:()=>`
+<div class="sh2"><h2><i class="fa fa-oil-can"></i> Lubrificação Industrial</h2></div>
+<div class="g2">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-calculator"></i> Quantidade de Graxa</div>
+    <div class="fr c2">
+      <div class="fg"><label>D — Ø externo rolam. (mm)</label><input type="number" id="lbD" placeholder="62" oninput="calcLub()"></div>
+      <div class="fg"><label>B — Largura rolam. (mm)</label><input type="number" id="lbB" placeholder="16" oninput="calcLub()"></div>
+    </div>
+    <button class="btn be2 blg" style="width:100%;margin-bottom:12px" onclick="calcLub()"><i class="fa fa-play"></i> Calcular</button>
+    <div id="lub_res"></div>
+    <div class="al ag" style="margin-top:10px;font-size:13px"><i class="fa fa-triangle-exclamation"></i> <b>Excesso = superaquecimento!</b> Máx. 50% do espaço livre.</div>
+  </div>
+  <div class="cd cg">
+    <div class="ctt"><i class="fa fa-clock"></i> Intervalo de Relubrificação</div>
+    <div class="fr c2">
+      <div class="fg"><label>d — Ø furo rolam. (mm)</label><input type="number" id="rld" placeholder="30" oninput="calcRelub()"></div>
+      <div class="fg"><label>n — RPM</label><input type="number" id="rln" placeholder="1450" oninput="calcRelub()"></div>
+    </div>
+    <div class="fg"><label>Condição</label>
+      <select id="rlc" onchange="calcRelub()">
+        <option value="1.0">Normal — horiz., sem vibração, &lt;80°C</option>
+        <option value="0.7">Moderada — vibração leve, vertical, &lt;100°C</option>
+        <option value="0.5">Severa — vibração, calor, umidade</option>
+        <option value="0.3">Muito severa — poeira, &gt;120°C</option>
+      </select>
+    </div>
+    <div id="relub_res"></div>
+  </div>
+</div>
+<div class="cd">
+  <div class="ctt"><i class="fa fa-table"></i> Guia ISO VG</div>
+  <div class="tw"><table><thead><tr><th>Grau</th><th>cSt@40°C</th><th>Aplicações típicas</th></tr></thead><tbody>
+    ${[['VG 10','9–11','Compressores, turbinas, fusos alta vel.'],['VG 22','19.8–24.2','Mancais, máquinas têxteis'],['VG 32','28.8–35.2','Hidráulico de precisão, rolamentos'],['VG 46','41.4–50.6','Hidráulico geral, compressores rotativos'],['VG 68','61.2–74.8','Redutores, mancais industriais'],['VG 100','90–110','Redutores industriais, eng. abertas'],['VG 150','135–165','Redutores pesados, sem-fim'],['VG 220','198–242','Redutores pesados, correntes'],['VG 320','288–352','Engrenagens industriais pesadas'],['VG 460','414–506','Eng. abertas, coroa/pinhão'],['VG 680','612–748','Eng. muito lentas, extrusoras']].map(([g,v,a])=>'<tr><td class="mn bd">'+g+'</td><td class="mn">'+v+'</td><td>'+a+'</td></tr>').join('')}
+  </tbody></table></div>
+</div>`,
+
+hidraulica:()=>`
+<div class="sh2"><h2><i class="fa fa-droplet"></i> Hidráulica Industrial</h2></div>
+<div class="tabs">
+  <div class="tab active" onclick="sTb(this,'hid1')">Bomba</div>
+  <div class="tab" onclick="sTb(this,'hid2')">Cilindro</div>
+  <div class="tab" onclick="sTb(this,'hid3')">Potência</div>
+  <div class="tab" onclick="sTb(this,'hid4')">Vel. Pistão</div>
+</div>
+<div id="hid1">
+  <div class="g2">
+    <div class="cd ce">
+      <div class="ctt"><i class="fa fa-calculator"></i> Bomba — Vazão</div>
+      <div class="fr c2">
+        <div class="fg"><label>Cilindrada D (cc/rev)</label><input type="number" id="boD" placeholder="28" step="0.5" oninput="calcBomba()"></div>
+        <div class="fg"><label>Rotação n (rpm)</label><input type="number" id="bon" placeholder="1450" oninput="calcBomba()"></div>
+      </div>
+      <div class="fg"><label>Eficiência volumétrica (%)</label><input type="number" id="boe" value="95" oninput="calcBomba()"></div>
+      <div id="bom_res"></div>
+    </div>
+    <div class="cd cg"><div style="padding-top:4px">${svgBomba()}</div></div>
+  </div>
+</div>
+<div id="hid2" style="display:none">
+  <div class="g2">
+    <div class="cd ce">
+      <div class="ctt"><i class="fa fa-calculator"></i> Cilindro — Força</div>
+      <div class="fr c3">
+        <div class="fg"><label>Ø Pistão Dp (mm)</label><input type="number" id="cidp" placeholder="80" oninput="calcCil()"></div>
+        <div class="fg"><label>Ø Haste dh (mm)</label><input type="number" id="cidh" placeholder="50" oninput="calcCil()"></div>
+        <div class="fg"><label>Pressão p (bar)</label><input type="number" id="cip" placeholder="200" oninput="calcCil()"></div>
+      </div>
+      <div id="cil_res"></div>
+    </div>
+    <div class="cd cg"><div style="padding-top:4px">${svgCil()}</div></div>
+  </div>
+</div>
+<div id="hid3" style="display:none">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-calculator"></i> Potência Hidráulica</div>
+    <div class="fr c3">
+      <div class="fg"><label>Pressão p (bar)</label><input type="number" id="ptp" placeholder="200" oninput="calcPot()"></div>
+      <div class="fg"><label>Vazão Q (L/min)</label><input type="number" id="ptq" placeholder="40" oninput="calcPot()"></div>
+      <div class="fg"><label>Eficiência total (%)</label><input type="number" id="pte" value="85" oninput="calcPot()"></div>
+    </div>
+    <div id="pot_res"></div>
+  </div>
+</div>
+<div id="hid4" style="display:none">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-gauge-high"></i> Velocidade do Pistão</div>
+    <div class="fr c2">
+      <div class="fg"><label>Vazão Q (L/min)</label><input type="number" id="vpq" placeholder="40" oninput="calcVelP()"></div>
+      <div class="fg"><label>Ø Pistão Dp (mm)</label><input type="number" id="vpd" placeholder="80" oninput="calcVelP()"></div>
+    </div>
+    <div id="velp_res"></div>
+  </div>
+</div>`,
+
+motor:()=>`
+<div class="sh2"><h2><i class="fa fa-bolt"></i> Motor Elétrico</h2></div>
+${svgMot()}
+<div class="g2">
+  <div class="cd ce">
+    <div class="ctt"><i class="fa fa-calculator"></i> Calculadora</div>
+    <div class="fr c2">
+      <div class="fg"><label>Potência (kW)</label><input type="number" id="mokw" placeholder="7.5" step="0.1" oninput="calcMot()"></div>
+      <div class="fg"><label>Tensão (V)</label>
+        <select id="mov" onchange="calcMot()"><option value="220">220V</option><option value="380" selected>380V</option><option value="440">440V</option><option value="690">690V</option></select>
+      </div>
+    </div>
+    <div class="fr c2">
+      <div class="fg"><label>Polos</label>
+        <select id="mop" onchange="calcMot()"><option value="2">2 polos</option><option value="4" selected>4 polos</option><option value="6">6 polos</option><option value="8">8 polos</option><option value="10">10 polos</option><option value="12">12 polos</option></select>
+      </div>
+      <div class="fg"><label>Frequência (Hz)</label>
+        <select id="mof" onchange="calcMot()"><option value="60" selected>60Hz (Brasil)</option><option value="50">50Hz (Europa)</option></select>
+      </div>
+    </div>
+    <div class="fr c2">
+      <div class="fg"><label>cosφ</label><input type="number" id="mofp" value="0.88" step="0.01" min="0.1" max="1" oninput="calcMot()"></div>
+      <div class="fg"><label>Rendimento η (%)</label><input type="number" id="moet" value="92" step="0.5" oninput="calcMot()"></div>
+    </div>
+    <div id="mot_res"></div>
+  </div>
+  <div class="cd cg">
+    <div class="ctt"><i class="fa fa-table"></i> RPM Síncrona</div>
+    <div class="tw"><table><thead><tr><th>Polos</th><th>60Hz</th><th>50Hz</th><th>Real ~60Hz</th></tr></thead><tbody>
+      ${[[2,3600,3000],[4,1800,1500],[6,1200,1000],[8,900,750],[10,720,600],[12,600,500]].map(([p,h60,h50])=>'<tr><td class="mn">'+p+'</td><td class="mn bd" style="color:var(--eb)">'+h60+'</td><td class="mn">'+h50+'</td><td class="mn">'+ Math.round(h60*0.96)+'</td></tr>').join('')}
+    </tbody></table></div>
+    <div class="al ai" style="margin-top:10px;font-size:13px"><i class="fa fa-info-circle"></i> RPM real ≈ RPM síncrona × (1 – slip). Slip típico 2–5%.</div>
+  </div>
+</div>`,
+
+conversoes:()=>'<div class="sh2"><h2><i class="fa fa-calculator"></i> Conversões Técnicas</h2></div><div id="cv_wrap"></div>',
+};
+
+// ── CALC FUNCTIONS ────────────────────────────────────────────
+function fmt(v){if(!isFinite(v))return '—';if(Math.abs(v)>=0.0001&&Math.abs(v)<1e8)return parseFloat(v.toPrecision(8)).toString();return v.toExponential(4);}
+function ge(id){return document.getElementById(id);}
+function fv(id){const e=ge(id);return e?parseFloat(e.value):NaN;}
+
+function searchOR(q){
+  const el=ge('or_res');if(!el||!q){if(el)el.innerHTML='';return;}
+  const n=parseFloat(q),dash=parseInt(q.replace(/^-/,''));
+  const res=AS568.filter(r=>r[0]===dash||(!isNaN(n)&&(Math.abs(r[1]-n)<.8||Math.abs(r[2]-n)<.3||Math.abs(r[3]-n)<.8))).slice(0,12);
+  if(!res.length){el.innerHTML='<div class="al ag"><i class="fa fa-search"></i> Nenhum resultado.</div>';return;}
+  el.innerHTML='<div class="tw"><table><thead><tr><th>Dash #</th><th>ID (mm)</th><th>CS (mm)</th><th>OD (mm)</th><th></th></tr></thead><tbody>'+
+    res.map(r=>'<tr><td class="mn bd" style="color:var(--eb)">-'+String(r[0]).padStart(3,'0')+'</td><td class="mn">'+r[1].toFixed(2)+'</td><td class="mn">'+r[2].toFixed(2)+'</td><td class="mn">'+r[3].toFixed(2)+'</td><td><button class="btn bsm bh" onclick="cp(\'-'+String(r[0]).padStart(3,'0')+' ID:'+r[1].toFixed(2)+' CS:'+r[2].toFixed(2)+' OD:'+r[3].toFixed(2)+'\')"><i class="fa fa-copy"></i></button></td></tr>').join('')+
+  '</tbody></table></div>';
+}
+function renderAS568(){
+  const el=ge('as568w');if(!el)return;
+  const f=parseInt(ge('asf')?.value)||1,t=parseInt(ge('ast')?.value)||999;
+  const cs=parseFloat(ge('ascs')?.value)||null,id=parseFloat(ge('asid')?.value)||null;
+  const data=AS568.filter(r=>{if(r[0]<f||r[0]>t)return false;if(cs&&Math.abs(r[2]-cs)>.1)return false;if(id&&Math.abs(r[1]-id)>1)return false;return true;}).slice(0,120);
+  el.innerHTML='<div class="tw"><table><thead><tr><th>Dash #</th><th>ID (mm)</th><th>CS (mm)</th><th>OD (mm)</th><th></th></tr></thead><tbody>'+
+    data.map(r=>'<tr><td class="mn bd" style="color:var(--eb)">-'+String(r[0]).padStart(3,'0')+'</td><td class="mn">'+r[1].toFixed(2)+'</td><td class="mn">'+r[2].toFixed(2)+'</td><td class="mn">'+r[3].toFixed(2)+'</td><td><button class="btn bsm bh" onclick="cp(\'-'+String(r[0]).padStart(3,'0')+' ID='+r[1].toFixed(2)+' CS='+r[2].toFixed(2)+' OD='+r[3].toFixed(2)+'\')"><i class="fa fa-copy"></i></button></td></tr>').join('')+
+  '</tbody></table></div><div style="font-size:11.5px;color:var(--mu);margin-top:7px">'+data.length+' registros</div>';
+}
+function searchMet(){
+  const id=parseFloat(ge('mid')?.value)||null,cs=parseFloat(ge('mcs')?.value)||null,tol=parseFloat(ge('mtol')?.value)||0.5;
+  const el=ge('met_res');if(!el){return;}
+  if(!id&&!cs){el.innerHTML='';return;}
+  const res=AS568.filter(r=>(!id||Math.abs(r[1]-id)<=tol)&&(!cs||Math.abs(r[2]-cs)<=tol)).slice(0,24);
+  if(!res.length){el.innerHTML='<div class="al ag"><i class="fa fa-search"></i> Nenhum encontrado.</div>';return;}
+  el.innerHTML='<div class="tw"><table><thead><tr><th>Dash #</th><th>ID (mm)</th><th>CS (mm)</th><th>OD (mm)</th></tr></thead><tbody>'+
+    res.map(r=>'<tr><td class="mn bd" style="color:var(--eb)">-'+String(r[0]).padStart(3,'0')+'</td><td class="mn">'+r[1].toFixed(2)+'</td><td class="mn">'+r[2].toFixed(2)+'</td><td class="mn">'+r[3].toFixed(2)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function calcOR1(){const id=fv('c1id'),cs=fv('c1cs'),el=ge('or_calc');if(!el)return;if(isNaN(id)||isNaN(cs)){el.innerHTML='';return;}const od=id+2*cs;el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">OD</div><div class="kv">'+od.toFixed(2)+'</div><div class="ks">mm</div></div></div><div class="rb"><span class="rg">OD = ID + 2×CS</span>\n<span class="rw">= '+id+' + '+(2*cs).toFixed(2)+' = '+od.toFixed(2)+' mm</span>\n<span class="rm">Canal 15% comp.: '+(cs*.85).toFixed(2)+' mm prof.</span>\n<span class="rm">Canal 20% comp.: '+(cs*.80).toFixed(2)+' mm prof.</span></div>';}
+function calcOR2(){const od=fv('c2od'),cs=fv('c2cs'),el=ge('or_calc');if(!el)return;if(isNaN(od)||isNaN(cs)){el.innerHTML='';return;}const id=od-2*cs;el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">ID</div><div class="kv">'+id.toFixed(2)+'</div><div class="ks">mm</div></div></div><div class="rb"><span class="rg">ID = OD − 2×CS</span>\n<span class="rw">= '+od+' − '+(2*cs).toFixed(2)+' = '+id.toFixed(2)+' mm</span></div>';}
+function calcOR3(){const id=fv('c3id'),od=fv('c3od'),el=ge('or_calc');if(!el)return;if(isNaN(id)||isNaN(od)){el.innerHTML='';return;}const cs=(od-id)/2;el.innerHTML='<div class="kr"><div class="kp kg"><div class="kl">CS</div><div class="kv">'+cs.toFixed(2)+'</div><div class="ks">mm</div></div></div><div class="rb"><span class="rg">CS = (OD−ID)/2 = ('+od+'−'+id+')/2 = <b>'+cs.toFixed(2)+' mm</b></span></div>';}
+function calcComp(){const cs=fv('cpcs'),g=fv('cpg'),el=ge('comp_res');if(!el)return;if(isNaN(cs)||isNaN(g)){el.innerHTML='';return;}const c=(cs-g)/cs*100;const ok=c>=15&&c<=25;el.innerHTML='<div class="rb"><span class="rm">Compressão = </span><span class="'+(ok?'rk':'rr')+'">'+c.toFixed(1)+'%  '+(ok?'✔ OK (15–25%)':'✘ Fora do ideal!')+'</span>\n<span class="rm">Δ = '+(cs-g).toFixed(2)+' mm</span></div>';}
+function calcRetVel(){const rpm=fv('rrpm'),d=fv('rrd'),el=ge('ret_vel');if(!el)return;if(isNaN(rpm)||isNaN(d)){el.innerHTML='';return;}const v=Math.PI*d*rpm/60000;el.innerHTML='<div class="rb"><span class="rg">v = π×d×n/60000</span>\n<span class="rw">v = π×'+d+'×'+rpm+'/60000 = <b>'+v.toFixed(2)+' m/s</b></span>\n'+(v<=6?'<span class="rk">✔ OK para NBR</span>':v<=15?'<span class="rg">→ Usar FKM/Viton</span>':'<span class="rr">→ Necessário PTFE</span>')+'</div>';}
+
+function decodeBear(code){
+  const el=ge('bear_res');if(!el||code.length<4){if(el)el.innerHTML='';return;}
+  const clean=code.replace(/[-_ ]/g,'').replace(/(2Z|ZZ|2RS|1RS|C3|C4|C5|P5|P6|P4|ECP|TVP2|TVP|NR|J2|AE4|BL1|YM|(?<![A-Z])E(?!CP))/g,'');
+  const dim=BDB[clean]||BDB[code.replace(/[^A-Z0-9]/g,'')];
+  const TY={'6':'Esferas sulco profundo','7':'Contato angular','22':'Autocomp. rolos esférico','23':'Autocomp. rolos esférico','30':'Rolos cônicos','32':'Rolos cônicos 32°','51':'Axial esferas 1 dir.','52':'Axial esferas 2 dir.','NU':'Rolos cilíndricos livre','NJ':'Rolos cil. c/ flange'};
+  let tipo='';for(const[k,v] of Object.entries(TY)){if(clean.startsWith(k)){tipo=v;break;}}
+  const m=clean.match(/(\d\d)$/);let furo='';
+  if(m){const h=parseInt(m[1]);furo=h===0?10:h===1?12:h===2?15:h===3?17:h===4?20:h*5;}
+  const sufs=[];
+  if(/2Z|ZZ/.test(code))sufs.push('2Z: Blindado metal');
+  if(/2RS|1RS/.test(code))sufs.push('2RS: Vedado borracha');
+  if(/C3/.test(code))sufs.push('C3: Folga grupo 3');
+  if(/C4/.test(code))sufs.push('C4: Folga grupo 4');
+  if(/P5/.test(code))sufs.push('P5: ABEC-5 (precisão)');
+  if(/ECP/.test(code))sufs.push('ECP: SKF poliamida');
+  if(/TVP/.test(code))sufs.push('TVP: FAG poliamida');
+  const eq=EQV[clean];
+  el.innerHTML='<div class="bcard"><div class="bcode">'+code+'</div><div style="font-size:13px;color:rgba(255,255,255,.45);margin-bottom:7px">'+(tipo||'Tipo não identificado')+(furo?' · Furo '+furo+' mm':'')+'</div>'+
+    (dim?'<div class="bdims"><div class="bdim"><div class="bdv">'+dim[0]+'</div><div class="bdl">d (furo)</div></div><div class="bdim"><div class="bdv">'+dim[1]+'</div><div class="bdl">D (ext.)</div></div><div class="bdim"><div class="bdv">'+dim[2]+'</div><div class="bdl">B (larg.)</div></div><div class="bdim"><div class="bdv">'+((dim[1]-dim[0])/2|0)+'</div><div class="bdl">h parede</div></div></div>':'<div class="al ag" style="margin-top:8px;font-size:13px"><i class="fa fa-info-circle"></i> Dimensões não encontradas na base.</div>')+
+    (sufs.length?'<div style="margin:7px 0">'+sufs.map(s=>'<span style="background:rgba(232,137,26,.2);color:var(--eb);border:1px solid rgba(232,137,26,.3);display:inline-flex;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:700;margin:2px">'+s+'</span>').join('')+'</div>':'')+
+    (eq?'<div style="margin-top:8px">'+Object.entries(eq).map(([b,v])=>'<span style="background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.1);display:inline-flex;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700;font-family:var(--fm);margin:2px">'+b.toUpperCase()+': <b style="color:var(--eb);margin-left:4px">'+v+'</b></span>').join('')+'</div>':'')+
+  '</div>';
+}
+function searchBDim(){
+  const d=fv('bsd')||null,D=fv('bsD')||null,B=fv('bsB')||null;
+  const el=ge('bdim_res');if(!el)return;if(!d&&!D&&!B){el.innerHTML='';return;}
+  const res=Object.entries(BDB).filter(([c,[cd,cD,cB]])=>(!d||Math.abs(cd-d)<=2)&&(!D||Math.abs(cD-D)<=2)&&(!B||Math.abs(cB-B)<=1)).slice(0,25);
+  if(!res.length){el.innerHTML='<div class="al ag"><i class="fa fa-search"></i> Nenhum encontrado.</div>';return;}
+  el.innerHTML='<div class="tw"><table><thead><tr><th>Código</th><th>d</th><th>D</th><th>B</th><th>Ação</th></tr></thead><tbody>'+
+    res.map(([code,[d,D,B]])=>'<tr><td class="mn bd" style="color:var(--eb)">'+code+'</td><td class="mn">'+d+'</td><td class="mn">'+D+'</td><td class="mn">'+B+'</td><td><button class="btn bsm bh" onclick="ge(\'bc\').value=\''+code+'\';decodeBear(\''+code+'\')"><i class="fa fa-search"></i></button></td></tr>').join('')+
+  '</tbody></table></div>';
+}
+function showEquiv(code){
+  const el=ge('eq_res');if(!el||code.length<4){if(el)el.innerHTML='';return;}
+  const data=EQV[code];
+  if(!data){el.innerHTML='<div class="al ag"><i class="fa fa-search"></i> Sem equiv. para "'+code+'". Use código base sem sufixos.</div>';return;}
+  const dim=BDB[code];
+  el.innerHTML='<div class="bcard"><div class="bcode">'+code+'</div>'+
+    (dim?'<div class="bdims"><div class="bdim"><div class="bdv">'+dim[0]+'</div><div class="bdl">d</div></div><div class="bdim"><div class="bdv">'+dim[1]+'</div><div class="bdl">D</div></div><div class="bdim"><div class="bdv">'+dim[2]+'</div><div class="bdl">B</div></div></div>':'')+
+    '<div>'+Object.entries(data).map(([b,v])=>'<span style="background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.1);display:inline-flex;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;font-family:var(--fm);margin:2px">'+b.toUpperCase()+': <b style="color:var(--eb);margin-left:5px">'+v+'</b></span>').join('')+'</div></div>';
+}
+function renderEqTab(){
+  const el=ge('eq_tab');if(!el)return;
+  el.innerHTML='<div class="tw"><table><thead><tr><th>ISO</th><th>d</th><th>D</th><th>B</th><th>SKF</th><th>FAG</th><th>NSK</th><th>NTN</th><th>INA</th><th>TIMKEN</th></tr></thead><tbody>'+
+    Object.entries(EQV).map(([c,e])=>{const d=BDB[c]||[];return'<tr><td class="mn bd" style="color:var(--eb)">'+c+'</td><td class="mn">'+(d[0]||'—')+'</td><td class="mn">'+(d[1]||'—')+'</td><td class="mn">'+(d[2]||'—')+'</td><td class="mn" style="font-size:11.5px">'+e.skf+'</td><td class="mn" style="font-size:11.5px">'+e.fag+'</td><td class="mn" style="font-size:11.5px">'+e.nsk+'</td><td class="mn" style="font-size:11.5px">'+e.ntn+'</td><td class="mn" style="font-size:11.5px">'+e.ina+'</td><td class="mn" style="font-size:11.5px">'+e.timken+'</td></tr>';}).join('')+
+  '</tbody></table></div>';
+}
+function filterEQ(q){document.querySelectorAll('#eq_tab tbody tr').forEach(r=>{r.style.display=(!q||r.textContent.toLowerCase().includes(q.toLowerCase()))?'':'none';});}
+
+function calcL10(){
+  const C=fv('lC'),P=fv('lP'),n=fv('ln'),p=parseFloat(ge('lt')?.value)||3,a1=parseFloat(ge('la')?.value)||1;
+  const el=ge('l10_res');if(!el)return;if(isNaN(C)||isNaN(P)||isNaN(n)||P<=0){el.innerHTML='';return;}
+  const L10=Math.pow(C/P,p)*a1,L10h=L10*1e6/(60*n),anos=L10h/8760;
+  el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">L₁₀h</div><div class="kv">'+L10h.toFixed(0)+'</div><div class="ks">horas</div></div><div class="kp kg"><div class="kl">L₁₀</div><div class="kv">'+L10.toFixed(1)+'</div><div class="ks">×10⁶ rev</div></div><div class="kp kn"><div class="kl">C/P</div><div class="kv">'+(C/P).toFixed(2)+'</div><div class="ks">'+anos.toFixed(1)+' anos 24h</div></div></div>'+
+  '<div class="rb"><span class="rw">L₁₀h = '+L10h.toFixed(0)+' h = '+anos.toFixed(1)+' anos (uso contínuo)</span>\n'+(L10h<20000?'<span class="rr">⚠ Vida abaixo do recomendado industrial (20.000h)</span>':L10h<50000?'<span class="rg">⚡ Adequado para aplicações gerais</span>':'<span class="rk">✔ Excelente vida útil</span>')+'</div>';
+}
+
+function renderFilt(){
+  const q=(ge('fq')?.value||'').toLowerCase().replace(/[\s\/\-]/g,'');
+  const mic=ge('fmic')?.value||'',tipo=ge('ftipo')?.value||'';
+  const ft=FILTROS.filter(f=>{
+    if(mic&&String(f.m)!==mic)return false;
+    if(tipo&&f.t!==tipo)return false;
+    if(q){const a=(f.h+f.p+f.d+f.pal+f.r).toLowerCase().replace(/[\s\/\-]/g,'');if(!a.includes(q))return false;}
+    return true;
+  });
+  const el=ge('fres');if(!el)return;
+  if(!ft.length){el.innerHTML='<div class="al ag"><i class="fa fa-search"></i> Nenhum filtro encontrado.</div>';return;}
+  el.innerHTML='<div style="font-size:13px;color:var(--mu);margin-bottom:8px">'+ft.length+' resultado(s)</div><div class="tw"><table><thead><tr><th>HYDAC/Ref.</th><th>Parker</th><th>Donaldson</th><th>Pall</th><th>Rexroth</th><th>µm</th><th>Tipo</th></tr></thead><tbody>'+
+    ft.map(f=>'<tr><td class="mn bd" style="color:var(--eb)">'+f.h+'</td><td class="mn" style="font-size:12px">'+f.p+'</td><td class="mn" style="font-size:12px">'+f.d+'</td><td class="mn" style="font-size:11.5px">'+f.pal+'</td><td class="mn" style="font-size:11.5px">'+f.r+'</td><td><span class="bg2 bn">'+f.m+'µm</span></td><td><span class="bg2 '+(f.t==='retorno'?'be3':f.t==='alta-pressao'?'bv':f.t==='combustivel'?'bt':'bgr2')+'">'+f.t+'</span></td></tr>').join('')+
+  '</tbody></table></div>';
+}
+function renderFiltAll(){
+  const el=ge('ftall');if(!el)return;
+  el.innerHTML='<div class="tw"><table><thead><tr><th>HYDAC/Ref.</th><th>Parker</th><th>Donaldson</th><th>Pall</th><th>Rexroth</th><th>µm</th><th>Tipo</th></tr></thead><tbody>'+
+    FILTROS.map(f=>'<tr><td class="mn bd" style="color:var(--eb)">'+f.h+'</td><td class="mn" style="font-size:12px">'+f.p+'</td><td class="mn" style="font-size:12px">'+f.d+'</td><td class="mn" style="font-size:11.5px">'+f.pal+'</td><td class="mn" style="font-size:11.5px">'+f.r+'</td><td><span class="bg2 bn">'+f.m+'µm</span></td><td><span class="bg2 '+(f.t==='retorno'?'be3':f.t==='alta-pressao'?'bv':f.t==='combustivel'?'bt':'bgr2')+'">'+f.t+'</span></td></tr>').join('')+
+  '</tbody></table></div>';
+}
+function calcBeta(){const b=fv('bval'),el=ge('bres');if(!el)return;if(isNaN(b)||b<=1){el.innerHTML='';return;}const ef=(1-1/b)*100;el.innerHTML='<div class="rb"><span class="rg">η = (1 − 1/β) × 100</span>\n<span class="rw">= '+(ef.toFixed(3))+'%</span></div>';}
+
+function calcCor(){
+  const d1=fv('cd1'),d2=fv('cd2'),n1=fv('cn1'),sl=(fv('csl')||2)/100,kw=fv('ckw');
+  const el=ge('cor_res');if(!el||isNaN(d1)||isNaN(d2)||isNaN(n1)){if(el)el.innerHTML='';return;}
+  const i=d2/d1,n2=n1*(d1/d2)*(1-sl),v=Math.PI*d1*n1/60000,T=!isNaN(kw)?kw*9550/n1:null;
+  el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Relação i</div><div class="kv">'+i.toFixed(3)+'</div></div><div class="kp kg"><div class="kl">n₂ (rpm)</div><div class="kv">'+n2.toFixed(0)+'</div></div><div class="kp kn"><div class="kl">v (m/s)</div><div class="kv">'+v.toFixed(2)+'</div></div></div>'+
+  '<div class="rb"><span class="rw">i = '+i.toFixed(3)+' · n₂ = '+n2.toFixed(1)+' rpm · v = '+v.toFixed(2)+' m/s</span>\n'+(T?'<span class="rw">T = '+kw+'×9550/'+n1+' = '+T.toFixed(1)+' N·m</span>\n':'')+(v>25?'<span class="rr">⚠ v > 25 m/s — limite correia V</span>':v>20?'<span class="rg">⚡ Velocidade elevada</span>':'<span class="rk">✔ Velocidade adequada</span>\n')+(i>7?'<span class="rr">⚠ i > 7 — considere 2 estágios</span>':'')+'</div>';
+}
+function calcCorLen(){
+  const d1=fv('cld1'),d2=fv('cld2'),C=fv('clC');
+  const el=ge('corlen_res');if(!el||isNaN(d1)||isNaN(d2)||isNaN(C)){if(el)el.innerHTML='';return;}
+  const L=2*C+Math.PI*(d1+d2)/2+Math.pow(d2-d1,2)/(4*C);
+  const ang=180-2*Math.acos(Math.max(-1,Math.min(1,(d2-d1)/(2*C))))*180/Math.PI;
+  el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">L correia</div><div class="kv">'+L.toFixed(0)+'</div><div class="ks">mm</div></div><div class="kp kg"><div class="kl">Ângulo</div><div class="kv">'+ang.toFixed(1)+'</div><div class="ks">graus</div></div></div>'+
+  '<div class="rb"><span class="rw">L = '+L.toFixed(1)+' mm</span>\n'+(ang<120?'<span class="rr">⚠ Ângulo < 120° — risco deslizamento</span>':'<span class="rk">✔ Ângulo adequado</span>')+'</div>';
+}
+function calcCentros(){
+  const d1=fv('ccd1'),d2=fv('ccd2'),L=fv('ccL');
+  const el=ge('centros_res');if(!el||isNaN(d1)||isNaN(d2)||isNaN(L)){if(el)el.innerHTML='';return;}
+  const b=L-Math.PI*(d1+d2)/2,disc=b*b-2*Math.pow(d2-d1,2);
+  if(disc<0){el.innerHTML='<div class="al ar"><i class="fa fa-circle-xmark"></i> Comprimento muito curto para estas polias.</div>';return;}
+  const Cv=(b+Math.sqrt(disc))/4;
+  el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Dist. Centros C</div><div class="kv">'+Cv.toFixed(0)+'</div><div class="ks">mm</div></div></div>'+
+  '<div class="rb"><span class="rw">C = '+Cv.toFixed(1)+' mm</span>\n<span class="rm">C_min: '+(0.7*(d1+d2)).toFixed(0)+' mm · C_max: '+(3*(d1+d2)).toFixed(0)+' mm</span></div>';
+}
+function calcTen(){
+  const p=fv('tp'),n=fv('tn'),d=fv('td2'),nc=fv('tnc')||1;
+  const el=ge('ten_res');if(!el||isNaN(p)||isNaN(n)||isNaN(d)){if(el)el.innerHTML='';return;}
+  const T=p*9550/n,Ft=T/(d/2000),Fpc=Ft/nc;
+  el.innerHTML='<div class="rb"><span class="rw">T = '+p+'×9550/'+n+' = '+T.toFixed(1)+' N·m</span>\n<span class="rw">Ft = '+Ft.toFixed(0)+' N total · '+Fpc.toFixed(0)+' N / correia ('+nc+')</span></div>';
+}
+function calcEng(){
+  const m=fv('em'),z1=parseInt(ge('ez1')?.value),z2=parseInt(ge('ez2')?.value),n1=fv('en1');
+  const el=ge('eng_res');if(!el||isNaN(m)||isNaN(z1)){if(el)el.innerHTML='';return;}
+  const dp1=m*z1,da1=dp1+2*m,df1=dp1-2.5*m,dp2=!isNaN(z2)?m*z2:null;
+  const i=dp2?dp2/dp1:null,n2=!isNaN(n1)&&i?n1/i:null,C=dp2?(dp1+dp2)/2:null,v=!isNaN(n1)?Math.PI*dp1*n1/60000:null;
+  el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Dp₁ (mm)</div><div class="kv">'+dp1.toFixed(1)+'</div></div>'+(dp2?'<div class="kp kg"><div class="kl">Dp₂ (mm)</div><div class="kv">'+dp2.toFixed(1)+'</div></div>':'')+(C?'<div class="kp kn"><div class="kl">C (mm)</div><div class="kv">'+C.toFixed(1)+'</div></div>':'')+'</div>'+
+  '<div class="rb"><span class="rw">Dp₁='+dp1.toFixed(1)+' · Da₁='+da1.toFixed(1)+' · Df₁='+df1.toFixed(1)+' mm</span>\n'+(dp2?'<span class="rw">Dp₂='+dp2.toFixed(1)+' · Da₂='+(dp2+2*m).toFixed(1)+' · Df₂='+(dp2-2.5*m).toFixed(1)+' mm</span>\n':'')+(i?'<span class="rw">i = '+i.toFixed(3)+' · n₂ = '+(n2?n2.toFixed(1)+' rpm':'—')+'</span>\n':'')+(v?'<span class="rw">v = '+v.toFixed(2)+' m/s</span>\n':'')+'<span class="rm">passo p = π×'+m+' = '+(Math.PI*m).toFixed(3)+' mm · h = '+(2.25*m).toFixed(2)+' mm</span></div>';
+}
+function calcTorque(){
+  const d=ge('td')?.value,cls=ge('tc')?.value,k=parseFloat(ge('tk')?.value)||0.17;
+  const el=ge('trq_res');if(!el||!d||!cls)return;const data=TORQUE[d];if(!data)return;
+  const Tref=data[cls],Tv=(k/0.17)*Tref;
+  el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Torque (N·m)</div><div class="kv">'+Tv.toFixed(0)+'</div></div><div class="kp kg"><div class="kl">lbf·ft</div><div class="kv">'+(Tv/1.356).toFixed(1)+'</div></div><div class="kp kn"><div class="kl">kgf·m</div><div class="kv">'+(Tv/9.81).toFixed(2)+'</div></div></div>'+
+  '<div class="rb"><span class="rw">'+d+' cl.'+cls+' K='+k+' → T = '+Tv.toFixed(0)+' N·m</span>\n<span class="rm">F aperto ≈ '+(Tv/(k*parseFloat(d.replace('M',''))/1000)).toFixed(0)+' N</span>\n'+(cls==='12.9'?'<span class="rr">⚠ Cl. 12.9 — verificar aplicação crítica</span>':'')+'</div>';
+}
+function calcLub(){const D=fv('lbD'),B=fv('lbB'),el=ge('lub_res');if(!el||isNaN(D)||isNaN(B)){if(el)el.innerHTML='';return;}const Gp=0.005*D*B,Gm=0.002*D*B;el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Qtde. (SKF)</div><div class="kv">'+Gp.toFixed(1)+'</div><div class="ks">gramas</div></div><div class="kp kg"><div class="kl">Mínimo</div><div class="kv">'+Gm.toFixed(1)+'</div><div class="ks">gramas</div></div><div class="kp kn"><div class="kl">Volume</div><div class="kv">'+(Gp/0.9).toFixed(1)+'</div><div class="ks">cm³</div></div></div><div class="rb"><span class="rg">Gp = 0.005 × D × B</span>\n<span class="rw">= 0.005 × '+D+' × '+B+' = <b>'+Gp.toFixed(1)+' g</b></span>\n<span class="rm">Faixa: '+Gm.toFixed(1)+' – '+Gp.toFixed(1)+' g</span></div>';}
+function calcRelub(){const d=fv('rld'),n=fv('rln'),cond=parseFloat(ge('rlc')?.value)||1;const el=ge('relub_res');if(!el||isNaN(d)||isNaN(n)){if(el)el.innerHTML='';return;}const nd=d*n;let tf;if(nd<75000)tf=28000*cond;else if(nd<150000)tf=28000*cond*Math.pow(nd/75000,-0.8);else tf=28000*cond*Math.pow(150000/75000,-0.8)*Math.pow(nd/150000,-0.5);tf=Math.max(100,tf);el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Intervalo</div><div class="kv">'+tf.toFixed(0)+'</div><div class="ks">horas</div></div><div class="kp kg"><div class="kl">nd factor</div><div class="kv">'+nd.toFixed(0)+'</div></div></div><div class="rb"><span class="rw">Intervalo ≈ '+tf.toFixed(0)+' h = '+(tf/730).toFixed(1)+' meses</span></div>';}
+function calcBomba(){const D=fv('boD'),n=fv('bon'),e=(fv('boe')||95)/100;const el=ge('bom_res');if(!el||isNaN(D)||isNaN(n)){if(el)el.innerHTML='';return;}const Q=D*n*e/1000;el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Q (L/min)</div><div class="kv">'+Q.toFixed(2)+'</div></div><div class="kp kg"><div class="kl">m³/h</div><div class="kv">'+(Q*60/1000).toFixed(3)+'</div></div><div class="kp kn"><div class="kl">GPM</div><div class="kv">'+(Q/3.785).toFixed(2)+'</div></div></div><div class="rb"><span class="rg">Q = D × n × η_v / 1000</span>\n<span class="rw">= '+D+' × '+n+' × '+e+' / 1000 = <b>'+Q.toFixed(3)+' L/min</b></span></div>';}
+function calcCil(){const dp=fv('cidp'),dh=fv('cidh'),p=fv('cip');const el=ge('cil_res');if(!el||isNaN(dp)||isNaN(p)){if(el)el.innerHTML='';return;}const Ap=Math.PI*Math.pow(dp/10,2)/4,Aa=!isNaN(dh)?Math.PI*(Math.pow(dp/10,2)-Math.pow(dh/10,2))/4:null,Fa=Ap*p/10,Fr=Aa?Aa*p/10:null;el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Área pistão</div><div class="kv">'+Ap.toFixed(2)+'</div><div class="ks">cm²</div></div><div class="kp kg"><div class="kl">F avanço</div><div class="kv">'+Fa.toFixed(1)+'</div><div class="ks">kN</div></div>'+(Fr?'<div class="kp kn"><div class="kl">F recuo</div><div class="kv">'+Fr.toFixed(1)+'</div><div class="ks">kN</div></div>':'')+
+  '</div><div class="rb"><span class="rw">F_av = '+Ap.toFixed(2)+' × '+p+' / 10 = <b>'+Fa.toFixed(2)+' kN = '+(Fa*101.97).toFixed(0)+' kgf</b></span>\n'+(Fr?'<span class="rw">F_rec = '+Aa.toFixed(2)+' × '+p+' / 10 = <b>'+Fr.toFixed(2)+' kN = '+(Fr*101.97).toFixed(0)+' kgf</b></span>':'')+'</div>';}
+function calcPot(){const p=fv('ptp'),q=fv('ptq'),e=(fv('pte')||85)/100;const el=ge('pot_res');if(!el||isNaN(p)||isNaN(q)){if(el)el.innerHTML='';return;}const Ph=q*p/600,Pe=Ph/e;el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">P. hidráulica</div><div class="kv">'+Ph.toFixed(2)+'</div><div class="ks">kW</div></div><div class="kp kg"><div class="kl">P. elétrica</div><div class="kv">'+Pe.toFixed(2)+'</div><div class="ks">kW</div></div><div class="kp kn"><div class="kl">CV</div><div class="kv">'+(Pe*1.341).toFixed(1)+'</div></div></div><div class="rb"><span class="rg">P_hid = Q×p/600</span>\n<span class="rw">= '+q+'×'+p+'/600 = <b>'+Ph.toFixed(3)+' kW</b></span>\n<span class="rw">P_el = '+Ph.toFixed(3)+'/'+e+' = <b>'+Pe.toFixed(3)+' kW = '+(Pe*1.341).toFixed(2)+' CV</b></span></div>';}
+function calcVelP(){const q=fv('vpq'),d=fv('vpd');const el=ge('velp_res');if(!el||isNaN(q)||isNaN(d)){if(el)el.innerHTML='';return;}const A=Math.PI*Math.pow(d/10,2)/4,v=q/(A*6);el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">Vel. pistão</div><div class="kv">'+v.toFixed(3)+'</div><div class="ks">m/s</div></div><div class="kp kg"><div class="kl">m/min</div><div class="kv">'+(v*60).toFixed(2)+'</div></div></div><div class="rb"><span class="rg">v = Q / (A × 6)</span>\n<span class="rw">= '+q+' / ('+A.toFixed(2)+' × 6) = <b>'+v.toFixed(4)+' m/s</b></span></div>';}
+function calcMot(){
+  const kw=fv('mokw'),V=parseFloat(ge('mov')?.value)||380,p=parseInt(ge('mop')?.value)||4,f=parseFloat(ge('mof')?.value)||60,fp=fv('mofp')||0.88,et=(fv('moet')||92)/100;
+  const el=ge('mot_res');if(!el||isNaN(kw)){if(el)el.innerHTML='';return;}
+  const ns=120*f/p,nr=Math.round(ns*0.96),I=kw*1000/(Math.sqrt(3)*V*fp*et),T=kw*9550/nr;
+  el.innerHTML='<div class="kr"><div class="kp ke"><div class="kl">I nominal</div><div class="kv">'+I.toFixed(2)+'</div><div class="ks">A</div></div><div class="kp kg"><div class="kl">Torque</div><div class="kv">'+T.toFixed(1)+'</div><div class="ks">N·m</div></div><div class="kp kn"><div class="kl">nₛ / nᵣ</div><div class="kv">'+ns+'</div><div class="ks">'+nr+' rpm real</div></div></div>'+
+  '<div class="rb"><span class="rg">I = P / (√3 × V × cosφ × η)</span>\n<span class="rw">= '+(kw*1000)+' / (1.732 × '+V+' × '+fp+' × '+et+') = <b>'+I.toFixed(3)+' A</b></span>\n<span class="rg">T = P × 9550 / n</span>\n<span class="rw">= '+kw+' × 9550 / '+nr+' = <b>'+T.toFixed(2)+' N·m</b></span>\n<span class="rm">nₛ = 120×'+f+'/'+p+' = '+ns+' rpm</span></div>';
+}
+
+// ── CONVERSIONS (FIXED — no JSON in attrs) ────────────────────
+function initConv(){
+  const el=ge('cv_wrap');if(!el)return;
+  let html='';
+  CGROUPS.forEach((g,gi)=>{
+    html+='<div class="cvg"><div class="cvh">'+g.title+'</div><div class="cvgr">';
+    g.units.forEach((u,ui)=>{
+      const ev=g.special==='temp'?'convT('+gi+','+ui+',this.value)':'convG('+gi+','+ui+',this.value)';
+      html+='<div class="cvr"><input type="number" id="cv_'+gi+'_'+ui+'" placeholder="'+u.l+'" oninput="'+ev+'"><span class="cvu">'+u.l+'</span></div>';
+    });
+    html+='</div></div>';
+  });
+  el.innerHTML=html;
+}
+function convG(gi,ci,val){
+  const v=parseFloat(val);if(!isFinite(v)||val==='')return;
+  const g=CGROUPS[gi],base=v/g.units[ci].f;
+  g.units.forEach((u,i)=>{
+    if(i===ci)return;
+    const el=ge('cv_'+gi+'_'+i);if(!el)return;
+    const r=base*u.f;
+    el.value=(Math.abs(r)>=0.0001&&Math.abs(r)<1e8)?parseFloat(r.toPrecision(8)):r.toExponential(4);
+  });
+}
+function convT(gi,ci,val){
+  const v=parseFloat(val);if(!isFinite(v)||val==='')return;
+  let C,F,K;
+  if(ci===0){C=v;F=C*9/5+32;K=C+273.15;}
+  else if(ci===1){F=v;C=(F-32)*5/9;K=C+273.15;}
+  else{K=v;C=K-273.15;F=C*9/5+32;}
+  [[0,C],[1,F],[2,K]].forEach(([i,r])=>{if(i===ci)return;const el=ge('cv_'+gi+'_'+i);if(el)el.value=parseFloat(r.toFixed(6));});
+}
+
+// ── INIT ─────────────────────────────────────────────────────
+nav('dashboard');
+</script>
+</body>
+</html>
